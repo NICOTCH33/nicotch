@@ -252,6 +252,7 @@ h3 { font-size: 1.2rem; }
 
 /* ---------- Bibliothèque de fiches ---------- */
 .outils-fiches { display: grid; gap: 12px; margin: 16px 0 24px; }
+.outils-fiches > * { min-width: 0; } /* mobile : la rangée de filtres défile au lieu d’élargir la page */
 .champ-label { font-weight: 600; display: block; margin-bottom: 8px; }
 .recherche input {
   width: 100%; padding: 12px 16px; border-radius: var(--rayon-btn); min-height: 48px;
