@@ -19,7 +19,11 @@
     pilote: '<rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/><path d="M12 7.5v5M9.5 10.5l2.5 2.5 2.5-2.5"/>',
     archive: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="13" width="4" height="5" rx="1"/>',
     video: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 8.5v7l6-3.5z"/>',
-    bouclier: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
+    bouclier: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    manette: '<path d="M7 7h10a5 5 0 014.8 6.4l-1.2 4.1a2.4 2.4 0 01-4.2.8L14.5 16h-5l-1.9 2.3a2.4 2.4 0 01-4.2-.8l-1.2-4.1A5 5 0 017 7z"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".8"/><circle cx="17.5" cy="13" r=".8"/>',
+    camera: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/><circle cx="6" cy="10" r="1"/>',
+    ia: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9 15l1.8-6h.4L13 15M9.7 13h2.8M16 9v6"/>',
+    capture: '<path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="3.5"/>'
   };
   function icone(id, classe) {
     return '<span class="ligne-ico ' + (classe || "") + '" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false">' +

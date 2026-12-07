@@ -10,18 +10,18 @@
 
    Champs d'un logiciel :
      nom        nom du logiciel
-     categorie  "monitoring", "tests", "utilitaires" ou "essentiels"
+     categorie  "monitoring", "tests", "utilitaires", "essentiels" ou "jeu"
      icone      icône maison (voir ICONES dans js/telechargements.js) :
                 cpu, gpu, capteurs, temp, disque, stress, ram, chrono,
                 usb, ventilo, camembert, corbeille, demarrage, pilote,
-                archive, video, bouclier
+                archive, video, bouclier, manette, camera, ia, capture
      pourquoi   à quoi il sert, en une ou deux phrases
      lien       page officielle (doit commencer par https://)
      portable   true si une version sans installation existe
      attention  (facultatif) un conseil à l'installation
    ========================================================= */
 window.ND_TELECHARGEMENTS = {
-  MISE_A_JOUR: "novembre 2026",
+  MISE_A_JOUR: "décembre 2026",
   CATEGORIES: [
     { id: "monitoring", nom: "Monitoring : voir ce qu'il y a dans le PC", icone: "capteurs",
       intro: "Identifier les pièces, surveiller les températures et l'état des disques." },
@@ -30,7 +30,9 @@ window.ND_TELECHARGEMENTS = {
     { id: "utilitaires", nom: "Utilitaires de dépannage", icone: "pilote",
       intro: "Clé USB d'installation, ventilateurs, nettoyage, démarrage de Windows, pilotes graphiques." },
     { id: "essentiels", nom: "Les indispensables du quotidien", icone: "bouclier",
-      intro: "Les petits logiciels à installer sur tous les PC." }
+      intro: "Les petits logiciels à installer sur tous les PC." },
+    { id: "jeu", nom: "Jeu, création et IA", icone: "manette",
+      intro: "Jouer (aussi sous Linux), enregistrer tes parties et essayer l'IA sur ton propre PC." }
   ],
   LOGICIELS: [
     /* ---------- Monitoring ---------- */
@@ -92,6 +94,16 @@ window.ND_TELECHARGEMENTS = {
       pourquoi: "Supprime complètement les pilotes graphiques NVIDIA, AMD ou Intel. À utiliser avant de changer de carte graphique ou en cas de bugs d'affichage.",
       attention: "À lancer de préférence en mode sans échec, en suivant les consignes du site.",
       lien: "https://www.wagnardsoft.com/display-driver-uninstaller-DDU-" },
+    { nom: "NVIDIA App", categorie: "utilitaires", icone: "pilote",
+      pourquoi: "L'appli officielle NVIDIA : met à jour le pilote de ta carte GeForce, optimise les réglages des jeux et enregistre tes parties.",
+      lien: "https://www.nvidia.com/fr-fr/software/nvidia-app/" },
+    { nom: "AMD Software : Adrenalin Edition", categorie: "utilitaires", icone: "pilote",
+      pourquoi: "Le pilote officiel des cartes graphiques Radeon (et des processeurs Ryzen avec puce graphique), avec réglages, surveillance et enregistrement.",
+      lien: "https://www.amd.com/fr/support/download/drivers.html" },
+    { nom: "Bulk Crap Uninstaller", categorie: "utilitaires", icone: "corbeille", portable: true,
+      pourquoi: "Désinstalle plusieurs logiciels d'un coup et repère les restes et les logiciels orphelins. Gratuit et open source, parfait pour nettoyer un PC encombré.",
+      attention: "Ne cochez que les logiciels que vous reconnaissez.",
+      lien: "https://www.bcuninstaller.com/" },
 
     /* ---------- Essentiels ---------- */
     { nom: "7-Zip", categorie: "essentiels", icone: "archive",
@@ -102,6 +114,24 @@ window.ND_TELECHARGEMENTS = {
       lien: "https://www.videolan.org/vlc/" },
     { nom: "Malwarebytes Free", categorie: "essentiels", icone: "bouclier",
       pourquoi: "Un deuxième avis contre les virus et logiciels indésirables, en complément de l'antivirus de Windows. La version gratuite analyse et nettoie à la demande.",
-      lien: "https://www.malwarebytes.com/mwb-download" }
+      lien: "https://www.malwarebytes.com/mwb-download" },
+    { nom: "ShareX", categorie: "essentiels", icone: "capture",
+      pourquoi: "Captures d'écran et petites vidéos de l'écran, avec flèches et texte pour montrer un problème. Bien plus complet que l'outil de Windows, gratuit et sans pub.",
+      lien: "https://getsharex.com/" },
+
+    /* ---------- Jeu, création et IA ---------- */
+    { nom: "Steam", categorie: "jeu", icone: "manette",
+      pourquoi: "La plus grande boutique de jeux PC. Sous Linux, son outil Proton fait tourner la plupart des jeux Windows.",
+      lien: "https://store.steampowered.com/about/" },
+    { nom: "Heroic Games Launcher", categorie: "jeu", icone: "manette",
+      pourquoi: "Un lanceur gratuit pour tes jeux Epic Games, GOG et Amazon Prime Gaming, sous Windows et surtout sous Linux.",
+      lien: "https://heroicgameslauncher.com/" },
+    { nom: "OBS Studio", categorie: "jeu", icone: "camera",
+      pourquoi: "Enregistre ou diffuse en direct ton écran et tes parties. La référence gratuite des streamers et des tutos vidéo.",
+      lien: "https://obsproject.com/fr" },
+    { nom: "Ollama", categorie: "jeu", icone: "ia",
+      pourquoi: "Fait tourner une IA (comme un mini ChatGPT) directement sur ton PC, sans Internet et sans compte. Une bonne carte graphique avec beaucoup de mémoire aide beaucoup.",
+      attention: "Les modèles d'IA pèsent plusieurs Go : vérifie la place sur ton disque.",
+      lien: "https://ollama.com/download" }
   ]
 };
