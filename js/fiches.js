@@ -46,6 +46,7 @@
       "<h4>⚠️ Précautions importantes</h4><ul>" + f.precautions.map(li).join("") + "</ul>" +
       '<p class="meta-rapport">Niveau de difficulté : ' + ND.NIVEAUX[f.niveau] + ". En cas de doute ou de risque électrique, faites appel à un professionnel.</p>" +
       lienDiag(f) +
+      '<p class="lien-fiche"><a href="fiche-' + f.id + '.html">🔗 Ouvrir cette fiche dans sa propre page (pratique pour la partager)</a></p>' +
       "</div></details>";
   }
 

@@ -288,6 +288,18 @@ h3 { font-size: 1.2rem; }
 .fiche-corps ul, .fiche-corps ol { margin: 0; padding-left: 22px; }
 .fiche-corps li { margin-bottom: 4px; }
 .fiche-corps p { color: var(--texte); }
+/* Page d'une fiche seule (fiche-xxx.html) */
+.conteneur-fiche { max-width: 820px; }
+.fiche-page .fiche-corps { border-top: 0; padding-top: 4px; }
+.fiche-page .fiche-corps h2 { margin: 20px 0 8px; font-size: 1.1rem; color: var(--texte); }
+.fil-ariane a { color: var(--texte-doux); }
+.fiche-proches-titre { margin: 32px 0 12px; font-size: 1.15rem; }
+.fiche-proches { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.fiche-proches a { display: block; padding: 12px 16px; border: 1px solid var(--bordure); border-radius: var(--rayon-btn); background: var(--carte); color: var(--texte); text-decoration: none; }
+.fiche-proches a:hover { border-color: var(--bleu); }
+.lien-fiche { margin-top: 12px; }
+.titre-page .etiquette { white-space: nowrap; }
+.fiche-page + .fiche-proches-titre { margin-top: 36px; }
 .fiche.surbrillance { outline: 3px solid var(--rouge); outline-offset: 2px; }
 .vide { text-align: center; color: var(--texte-doux); padding: 32px; }
 

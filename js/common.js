@@ -29,7 +29,7 @@
     if (!cible) return;
     var pc = pageCourante();
     var liens = MENU.map(function (m) {
-      var actif = m.pages.indexOf(pc.page) !== -1;
+      var actif = m.pages.indexOf(pc.page) !== -1 || (m.href === "fiches.html" && pc.page.indexOf("fiche-") === 0);
       return '<li><a href="' + m.href + '"' + (actif ? ' aria-current="page"' : "") + ">" + m.label + "</a></li>";
     }).join("");
 
