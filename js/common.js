@@ -10,7 +10,7 @@
   var MENU = [
     { href: "./", label: "Accueil", pages: ["index.html"] },
     { href: "reparation.html", label: "Diagnostic & Réparation", pages: ["reparation.html", "diagnostic.html"] },
-    { href: "fiches.html", label: "Fiches de dépannage", pages: ["fiches.html"] },
+    { href: "fiches.html", label: "Fiches de dépannage", pages: ["fiches.html", "shorts.html"] },
     { href: "outils.html", label: "Boîte à outils", pages: ["outils.html", "alimentation.html", "bips.html", "config-pc.html", "telechargements.html"] },
     { href: "linux.html", label: "Linux", pages: ["linux.html"] },
     { href: "jeux.html", label: "Rétro Games", pages: ["jeux.html", "jouer.html"] },
@@ -93,6 +93,7 @@
             '<li><a href="diagnostic.html?type=console">Diagnostic console</a></li>' +
             '<li><a href="bips.html">Décodeur de bips BIOS</a></li>' +
             '<li><a href="fiches.html">Fiches de dépannage</a></li>' +
+            '<li><a href="shorts.html">Vu en Short</a></li>' +
             '<li><a href="historique.html">Historique local</a></li>' +
           "</ul></div>" +
           "<div><h2>Outils, jeux et infos</h2><ul>" +
@@ -201,32 +202,70 @@
 
   ND.NIVEAUX = { 1: "Facile", 2: "Intermédiaire", 3: "Avancé" };
 
-  /* ---------- Shorts YouTube (vignette légère, sans lecteur ni cookie : le clic ouvre YouTube) ---------- */
+  /* ---------- Shorts YouTube (vignette légère, sans lecteur ni cookie : le clic ouvre YouTube) ----------
+     Pour ajouter un Short : une ligne ici + sa vignette assets/shorts/<cle>.webp (360 × 640).
+       yt    : identifiant YouTube (la fin de l'adresse youtube.com/shorts/XXXX). Vide = lien vers la chaîne.
+       date  : jour de publication "AAAA-MM-JJ" : le Short n'apparaît sur le site qu'à partir de ce jour.
+       fiche : la page du site qui donne le guide complet. */
   ND.SHORTS = {
-    "144hz":     { yt: "4HO9YCP5t_M", titre: "Ton écran 144 Hz tourne peut-être à 60 Hz" },
-    "chauffe":   { yt: "89yxLlYIa5w", titre: "Ton PC chauffe ? 3 signes qui ne trompent pas" },
-    "bips":      { yt: "Ih_jka8Zj9I", titre: "Ton PC bipe au démarrage ? Voici ce que ça veut dire" },
-    "alim":      { yt: "wUb1OGKmsvk", titre: "Quelle alim pour ta carte graphique ?" },
-    "logiciels": { yt: "DTJPeLcG-rw", titre: "5 logiciels gratuits pour ton PC" }
+    "144hz":          { yt: "4HO9YCP5t_M", date: "2026-11-01", titre: "Ton écran 144 Hz tourne peut-être à 60 Hz", fiche: "fiche-perf-ecran-144hz.html" },
+    "chauffe":        { yt: "89yxLlYIa5w", date: "2026-11-01", titre: "Ton PC chauffe ? 3 signes qui ne trompent pas", fiche: "fiche-temp-depoussierage.html" },
+    "bips":           { yt: "Ih_jka8Zj9I", date: "2026-11-01", titre: "Ton PC bipe au démarrage ? Voici ce que ça veut dire", fiche: "bips.html" },
+    "alim":           { yt: "wUb1OGKmsvk", date: "2026-11-01", titre: "Quelle alim pour ta carte graphique ?", fiche: "alimentation.html" },
+    "logiciels":      { yt: "DTJPeLcG-rw", date: "2026-11-01", titre: "5 logiciels gratuits pour ton PC", fiche: "telechargements.html" },
+    "ssd-pilotes":    { yt: "", date: "2026-11-26", titre: "Ton pilote graphique use ton SSD ?", fiche: "fiche-stock-pilote-ecritures.html" },
+    "pc-rame":        { yt: "", date: "2026-12-03", titre: "Ton PC rame ? Trouve le coupable en 10 s", fiche: "fiche-win-lenteur.html" },
+    "stockage":       { yt: "", date: "2026-12-06", titre: "Disque plein ? Libère des Go en 30 secondes", fiche: "fiche-win-disque-plein.html" },
+    "windows-update": { yt: "", date: "2026-12-08", titre: "Ton PC est-il vraiment à jour ?", fiche: "fiche-win-mises-a-jour.html" },
+    "crystaldiskinfo":{ yt: "", date: "2026-12-10", titre: "Ton disque va-t-il lâcher ? Vérifie gratuitement", fiche: "fiche-stock-sante-disque.html" },
+    "effets-visuels": { yt: "", date: "2026-12-13", titre: "Windows plus réactif en 1 réglage", fiche: "fiche-perf-effets-visuels.html" },
+    "pc-allume":      { yt: "", date: "2026-12-20", titre: "Ton PC ne s'allume plus ? 3 vérifs avant de paniquer", fiche: "fiche-pc-pas-de-courant.html" },
+    "aucun-signal":   { yt: "", date: "2026-12-22", titre: "Écran noir « Aucun signal » ? 3 causes fréquentes", fiche: "fiche-ecran-pas-de-signal.html" },
+    "manette-derive": { yt: "", date: "2026-12-24", titre: "Ta manette dérive ? 3 choses à tester", fiche: "fiche-co-manette-derive.html" },
+    "console-eteint": { yt: "", date: "2026-12-27", titre: "Ta PS5 ou Xbox s'éteint toute seule ?", fiche: "fiche-co-surchauffe.html" },
+    "ram-expo":       { yt: "", date: "2026-12-29", titre: "Ta RAM tourne moins vite que prévu ?", fiche: "fiche-perf-ram-expo.html" },
+    "pc-redemarre":   { yt: "", date: "2026-12-31", titre: "Ton PC redémarre tout seul ? Trouve le coupable", fiche: "fiche-pc-redemarre.html" },
+    "mode-alim":      { yt: "", date: "2027-01-03", titre: "Windows bride ton PC ? Le réglage caché #2", fiche: "fiche-perf-mode-alimentation.html" },
+    "winget":         { yt: "", date: "2027-01-05", titre: "Mets à jour TOUS tes logiciels en 1 commande", fiche: "fiche-win-winget.html" },
+    "applis-cachees": { yt: "", date: "2027-01-07", titre: "Des applis tournent en cachette sur ton PC ?", fiche: "fiche-perf-applis-demarrage.html" }
   };
-  ND.ORDRE_SHORTS = ["144hz", "chauffe", "bips", "alim", "logiciels"];
+  ND.CHAINE_SHORTS = "https://www.youtube.com/@nicotch_fr/shorts";
+  // Shorts déjà publiés, du plus récent au plus ancien
+  ND.shortsPublies = function () {
+    var j = ND.aujourdhui();
+    return Object.keys(ND.SHORTS).filter(function (k) { return ND.SHORTS[k].date <= j; })
+      .sort(function (a, b) { return ND.SHORTS[b].date.localeCompare(ND.SHORTS[a].date); });
+  };
   ND.htmlShort = function (slug, style) {
-    var v = ND.SHORTS[slug]; if (!v) return "";
-    var url = "https://www.youtube.com/shorts/" + v.yt;
+    var v = ND.SHORTS[slug]; if (!v || v.date > ND.aujourdhui()) return "";
+    var url = v.yt ? "https://www.youtube.com/shorts/" + v.yt : ND.CHAINE_SHORTS;
     var img = '<span class="short-vignette"><img src="assets/shorts/' + slug + '.webp" width="360" height="640" alt="" loading="lazy" decoding="async"><span class="short-play" aria-hidden="true">▶</span></span>';
     if (style === "encart") {
       return '<a class="short-encart" href="' + url + '" target="_blank" rel="noopener">' + img +
         '<span class="short-texte"><span class="surtitre">▶️ La vidéo en 30 secondes</span><strong>' + ND.esc(v.titre) + '</strong><span class="short-lien">Voir sur YouTube ↗</span></span></a>';
     }
-    return '<a class="short-carte" href="' + url + '" target="_blank" rel="noopener" aria-label="' + ND.esc(v.titre) + ' (YouTube)">' + img +
+    var carte = '<a class="short-carte" href="' + url + '" target="_blank" rel="noopener" aria-label="' + ND.esc(v.titre) + ' (YouTube)">' + img +
       '<span class="short-titre">' + ND.esc(v.titre) + "</span></a>";
+    if (style === "guide" && v.fiche) {
+      return '<div class="short-bloc">' + carte + '<a class="short-guide" href="' + v.fiche + '">📖 Le guide complet</a></div>';
+    }
+    return carte;
   };
+  function melanger(t) {
+    for (var i = t.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[k]; t[k] = x; }
+    return t;
+  }
   function remplirShorts() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-short]"), function (el) {
       el.innerHTML = ND.htmlShort(el.getAttribute("data-short"), "encart");
     });
+    // Accueil : 5 Shorts tirés au hasard à chaque visite
     Array.prototype.forEach.call(document.querySelectorAll("[data-shorts]"), function (el) {
-      el.innerHTML = ND.ORDRE_SHORTS.map(function (s) { return ND.htmlShort(s); }).join("");
+      el.innerHTML = melanger(ND.shortsPublies()).slice(0, 5).map(function (s) { return ND.htmlShort(s, "guide"); }).join("");
+    });
+    // Page « Vu en Short » : tous les Shorts publiés, du plus récent au plus ancien
+    Array.prototype.forEach.call(document.querySelectorAll("[data-shorts-tous]"), function (el) {
+      el.innerHTML = ND.shortsPublies().map(function (s) { return ND.htmlShort(s, "guide"); }).join("");
     });
   }
   ND.CLE_HISTO = "nicotch-diag-historique";

@@ -14,13 +14,14 @@ window.ND_CATEGORIES = [
   { id: "temp", nom: "Température et ventilation", icone: "🌡️" },
   { id: "ps", nom: "PlayStation", icone: "🎮" },
   { id: "xbox", nom: "Xbox", icone: "🟢" },
-  { id: "nintendo", nom: "Nintendo", icone: "🔴" }
+  { id: "nintendo", nom: "Nintendo", icone: "🔴" },
+  { id: "perf", nom: "Réglages et performances", icone: "🚀" }
 ];
 
 window.ND_FICHES = [
   /* ---------- Démarrage et alimentation ---------- */
   {
-    id: "pc-pas-de-courant", titre: "PC fixe qui ne s'allume plus", cats: ["alim"], icone: "⚡", niveau: 2,
+    id: "pc-pas-de-courant", video: "pc-allume", titre: "PC fixe qui ne s'allume plus", cats: ["alim"], icone: "⚡", niveau: 2,
     symptome: "Rien ne se passe à l'appui sur le bouton : aucun voyant, aucun ventilateur.",
     causes: ["Prise, multiprise ou câble secteur", "Interrupteur de l'alimentation sur « O »", "Bloc d'alimentation défaillant", "Câble du bouton de façade débranché", "Carte mère défaillante (plus rare)"],
     verifs: ["Tester la prise avec un autre appareil", "Brancher sans multiprise", "Vérifier l'interrupteur « I/O » à l'arrière de la tour"],
@@ -57,7 +58,7 @@ window.ND_FICHES = [
 
   /* ---------- Écran et affichage ---------- */
   {
-    id: "ecran-pas-de-signal", titre: "« Aucun signal » à l'écran", cats: ["ecran"], icone: "📡", niveau: 1,
+    id: "ecran-pas-de-signal", video: "aucun-signal", titre: "« Aucun signal » à l'écran", cats: ["ecran"], icone: "📡", niveau: 1,
     symptome: "L'écran est allumé mais affiche « Aucun signal » ou se met en veille.",
     causes: ["Câble branché sur la carte mère au lieu de la carte graphique", "Mauvaise source sur l'écran", "Câble ou port défectueux", "RAM ou carte graphique mal insérée"],
     verifs: ["Le PC est-il vraiment allumé (ventilateurs, voyants) ?", "L'écran fonctionne-t-il avec un autre appareil ?"],
@@ -77,7 +78,7 @@ window.ND_FICHES = [
 
   /* ---------- Windows et logiciels ---------- */
   {
-    id: "win-lenteur", titre: "Accélérer un PC Windows lent", cats: ["windows"], icone: "🐢", niveau: 1,
+    id: "win-lenteur", video: "pc-rame", titre: "Accélérer un PC Windows lent", cats: ["windows"], icone: "🐢", niveau: 1,
     symptome: "Démarrage long, programmes lents à s'ouvrir, blocages.",
     causes: ["Trop d'applications au démarrage", "Disque presque plein", "RAM insuffisante", "Disque dur mécanique (HDD)", "Logiciel indésirable"],
     verifs: ["Ouvrir le Gestionnaire des tâches (Ctrl + Maj + Échap) et observer Processeur, Mémoire, Disque", "Vérifier l'espace libre dans Paramètres > Système > Stockage"],
@@ -141,7 +142,7 @@ window.ND_FICHES = [
     precautions: ["Si le disque fait des clics ou n'est plus reconnu, ne multipliez pas les tentatives : contactez un spécialiste de la récupération de données."]
   },
   {
-    id: "stock-pilote-ecritures", titre: "Pilote graphique qui écrit sans arrêt sur le SSD (bug NVIDIA et AMD, novembre 2026)", cats: ["stockage", "windows"], icone: "💾", niveau: 2,
+    id: "stock-pilote-ecritures", video: "ssd-pilotes", titre: "Pilote graphique qui écrit sans arrêt sur le SSD (bug NVIDIA et AMD, novembre 2026)", cats: ["stockage", "windows"], icone: "💾", niveau: 2,
     symptome: "Le SSD écrit en continu alors que le PC ne fait rien : plusieurs Go par heure, ce qui use le SSD plus vite que prévu.",
     causes: ["NVIDIA (pilotes 621.14 et 621.24) : NVDisplay.Container.exe réécrit en boucle le journal nvlog.nvlgstg dans C:\\ProgramData\\NVIDIA Corporation", "AMD (Adrenalin 26.10.1 et 26.10.2) : atieclxx.exe recopie un fichier environ une fois par seconde, soit environ 55 Go par jour"],
     verifs: ["Fermer jeux et vidéos, taper « resmon » dans la recherche Windows (Moniteur de ressources)", "Onglet Disque, trier par « Écriture (o/s) » : repérer NVDisplay.Container.exe ou atieclxx.exe qui écrit plusieurs Mo par seconde au repos", "Noter la version du pilote : Panneau de configuration NVIDIA (Informations système) ou AMD Software (Système)"],
@@ -150,7 +151,7 @@ window.ND_FICHES = [
     diag: { type: "pc", id: "pc-disque" }
   },
   {
-    id: "stock-sante-disque", titre: "Vérifier la santé d'un SSD ou d'un disque dur", cats: ["stockage"], icone: "🩺", niveau: 2,
+    id: "stock-sante-disque", video: "crystaldiskinfo", titre: "Vérifier la santé d'un SSD ou d'un disque dur", cats: ["stockage"], icone: "🩺", niveau: 2,
     symptome: "Lenteurs, écrans bleus, fichiers corrompus, bruits du disque.",
     causes: ["Usure normale", "Secteurs défectueux", "Surchauffe du SSD"],
     verifs: ["Écouter le disque (clics, grattements)", "Repérer les messages d'erreur de lecture"],
@@ -261,7 +262,7 @@ window.ND_FICHES = [
     diag: { type: "console", id: "c-pas-image" }
   },
   {
-    id: "co-surchauffe", titre: "Console qui chauffe ou fait du bruit", cats: ["ps", "xbox", "nintendo", "temp"], icone: "🔥", niveau: 1,
+    id: "co-surchauffe", video: "console-eteint", titre: "Console qui chauffe ou fait du bruit", cats: ["ps", "xbox", "nintendo", "temp"], icone: "🔥", niveau: 1,
     symptome: "Message de température, ventilateur bruyant, arrêts.",
     causes: ["Meuble fermé ou aérations bouchées", "Poussière", "Pièce chaude"],
     verifs: ["Espace libre autour de la console", "Pas de source de chaleur à proximité"],
@@ -303,6 +304,89 @@ window.ND_FICHES = [
     verifs: ["Charger la manette avec un câble qui transmet les données", "Tester une autre manette"],
     etapes: ["PlayStation : brancher en USB et appuyer sur PS ; réinitialiser via le petit trou au dos (près de L2).", "Xbox : bouton Couplage de la console, puis bouton Couplage de la manette jusqu'au clignotement rapide.", "Switch : fixer les Joy-Con à la console, ou Manettes > Changer style/ordre ; bouton SYNC pour réinitialiser.", "Mettre à jour la manette depuis les paramètres de la console.", "Dérive : étalonner (Switch), souffler autour du stick, puis garantie ou réparation."],
     precautions: ["Le remplacement d'un stick nécessite souvent de la soudure."],
+    diag: { type: "console", id: "c-manette" }
+  },
+  /* ---------- Fiches des Shorts (décembre 2026) ---------- */
+  {
+    id: "perf-ecran-144hz", video: "144hz", titre: "Écran 144 Hz bloqué à 60 Hz", cats: ["ecran", "perf"], icone: "🖥️", niveau: 1,
+    symptome: "Ton écran est vendu en 144 Hz (ou plus), mais les mouvements ne sont pas plus fluides qu'avant.",
+    causes: ["Windows règle souvent l'écran sur 60 Hz par défaut", "Câble HDMI trop ancien ou câble DisplayPort de mauvaise qualité", "Câble branché sur la carte mère au lieu de la carte graphique", "Images par seconde limitées dans le jeu (synchronisation verticale)"],
+    verifs: ["Lire la fréquence maximale sur la fiche technique de l'écran (144, 165, 240 Hz…)", "Vérifier que le câble est branché sur la carte graphique", "Regarder le type de câble : DisplayPort conseillé"],
+    etapes: ["Clic droit sur le bureau → Paramètres d'affichage → Affichage avancé.", "Dans « Choisir une fréquence d'actualisation », sélectionner la valeur la plus haute (144 Hz ou plus).", "Si la valeur n'apparaît pas : brancher l'écran en DisplayPort, ou avec un câble HDMI 2.0 ou plus récent.", "Dans chaque jeu, vérifier la fréquence et la limite d'images par seconde, et couper la synchronisation verticale si elle bloque à 60.", "Tester la fluidité avec un site de test d'écran (par exemple « UFO test »)."],
+    precautions: ["Si l'écran devient noir après un changement, attendre 15 secondes : Windows revient tout seul au réglage précédent.", "Ne pas forcer une fréquence que l'écran ne prend pas en charge."]
+  },
+  {
+    id: "perf-effets-visuels", video: "effets-visuels", titre: "Windows plus réactif : réduire les effets visuels", cats: ["perf", "windows"], icone: "⚡", niveau: 1,
+    symptome: "Les fenêtres et les menus s'ouvrent avec un temps de retard, surtout sur un vieux PC.",
+    causes: ["Animations, ombres et transparence de Windows gourmandes", "Carte graphique intégrée peu puissante ou peu de mémoire vive"],
+    verifs: ["Le ralentissement touche-t-il surtout l'ouverture des fenêtres et des menus ?"],
+    etapes: ["Win + R → taper sysdm.cpl → Entrée.", "Onglet « Paramètres système avancés » → Performances → Paramètres.", "Cocher « Ajuster afin d'obtenir les meilleures performances ».", "Recocher « Lisser les polices d'écran » pour garder un texte net.", "Valider avec OK : le changement est immédiat."],
+    precautions: ["Pour revenir en arrière : même chemin, puis « Laisser Windows choisir la meilleure configuration »."]
+  },
+  {
+    id: "perf-mode-alimentation", video: "mode-alim", titre: "Mode d'alimentation : Windows bride ton PC", cats: ["perf", "windows"], icone: "🐢", niveau: 1,
+    symptome: "Le PC semble moins rapide que prévu en jeu, surtout un PC portable.",
+    causes: ["Mode d'alimentation réglé sur « Équilibré » ou sur l'économie d'énergie", "PC portable sur batterie : Windows réduit la puissance du processeur"],
+    verifs: ["Win + I → Système → Alimentation : regarder le « Mode d'alimentation »"],
+    etapes: ["Win + I → Système → Alimentation (ou Alimentation et batterie).", "Mode d'alimentation : choisir « Performances optimales ».", "PC portable : jouer branché sur secteur.", "Certains portables ont aussi l'appli du fabricant (Armoury Crate, Lenovo Vantage…) avec son propre mode performance : le régler aussi."],
+    precautions: ["Un peu plus de consommation et de bruit en échange.", "Sur batterie, revenir en mode Équilibré pour garder de l'autonomie."]
+  },
+  {
+    id: "perf-applis-demarrage", video: "applis-cachees", titre: "Applis qui tournent en cachette au démarrage", cats: ["perf", "windows"], icone: "👻", niveau: 1,
+    symptome: "Le PC met longtemps à démarrer et plein d'icônes apparaissent près de l'horloge.",
+    causes: ["Logiciels réglés pour se lancer avec Windows (Steam, Discord, Spotify…)", "Applis autorisées à tourner en arrière-plan"],
+    verifs: ["Ctrl + Maj + Échap → Applications de démarrage : regarder la colonne « Impact sur le démarrage »"],
+    etapes: ["Ctrl + Maj + Échap → Applications de démarrage.", "Clic droit sur ce qui ne sert pas dès le démarrage → Désactiver.", "Paramètres → Applications → Applications installées → « … » de l'appli → Options avancées → « Laisser cette application s'exécuter en arrière-plan » : Jamais.", "Redémarrer et comparer le temps de démarrage.", "Pour aller plus loin : Autoruns (page Téléchargements)."],
+    precautions: ["Ne jamais désactiver l'antivirus, les pilotes (audio, NVIDIA, AMD, Intel) ni le pavé tactile d'un portable.", "Désactiver n'est pas désinstaller : on peut tout réactiver."]
+  },
+  {
+    id: "perf-ram-expo", video: "ram-expo", titre: "RAM bridée : activer EXPO ou XMP dans le BIOS", cats: ["perf"], icone: "💾", niveau: 2,
+    symptome: "Ta RAM est vendue en 6000 MHz (ou 3200 MHz), mais Windows indique une vitesse plus basse.",
+    causes: ["Le profil EXPO (AMD) ou XMP (Intel) n'est pas activé dans le BIOS : la RAM tourne à la vitesse standard"],
+    verifs: ["Ctrl + Maj + Échap → Performances → Mémoire : lire la « Vitesse »", "Comparer avec la vitesse écrite sur la boîte ou sur la barrette"],
+    etapes: ["Redémarrer et entrer dans le BIOS (touche Suppr ou F2 dès l'allumage).", "Chercher EXPO (cartes mères AMD) ou XMP (Intel), souvent sur la page d'accueil ou dans les réglages mémoire.", "Choisir le profil 1.", "Enregistrer et quitter (souvent F10).", "Vérifier la nouvelle vitesse dans le Gestionnaire des tâches."],
+    precautions: ["Le premier démarrage peut être long (la carte mère teste la mémoire) : ne pas couper le PC.", "Si le PC plante ou redémarre en boucle : désactiver le profil, ou mettre à jour le BIOS.", "Ne pas modifier les tensions à la main sans savoir ce que l'on fait."]
+  },
+  {
+    id: "pc-redemarre", video: "pc-redemarre", titre: "PC qui redémarre tout seul", cats: ["alim", "windows"], icone: "🔁", niveau: 2,
+    symptome: "Le PC redémarre sans prévenir, parfois en plein jeu, sans message d'erreur.",
+    causes: ["Surchauffe du processeur ou de la carte graphique", "Alimentation fatiguée ou trop faible", "RAM instable (profil EXPO/XMP)", "Pilote ou mise à jour défectueux"],
+    verifs: ["Le redémarrage arrive-t-il surtout en jeu, quand le PC force ?", "Le PC a-t-il été dépoussiéré récemment ?"],
+    etapes: ["Surveiller les températures avec HWMonitor : au-delà de 90 °C, c'est la surchauffe.", "Afficher l'écran bleu au lieu du redémarrage : Win + R → sysdm.cpl → Paramètres système avancés → Démarrage et récupération → Paramètres → décocher « Redémarrer automatiquement ».", "Observateur d'événements → Journaux Windows → Système : « Kernel-Power 41 » signale une coupure brutale.", "Désactiver le profil EXPO/XMP dans le BIOS pour tester la RAM.", "Mettre à jour le pilote graphique et Windows.", "Si tout est normal : tester l'alimentation (testeur ATX ou alimentation de prêt)."],
+    precautions: ["Ne jamais ouvrir le bloc d'alimentation.", "Noter le code affiché sur l'écran bleu : il aide à trouver la cause."],
+    diag: { type: "pc", id: "pc-demarre-pas" }
+  },
+  {
+    id: "win-disque-plein", video: "stockage", titre: "Disque plein : libérer de la place sans risque", cats: ["stockage", "windows"], icone: "🧹", niveau: 1,
+    symptome: "Windows affiche « Espace disque insuffisant », le disque C: est en rouge et le PC ralentit.",
+    causes: ["Fichiers temporaires et restes de mises à jour", "Dossier Téléchargements rempli", "Corbeille jamais vidée", "Jeux et logiciels volumineux oubliés"],
+    verifs: ["Explorateur → Ce PC : regarder l'espace libre de C:", "Garder au moins 10 à 15 % d'espace libre sur le disque système"],
+    etapes: ["Win + I → Système → Stockage.", "Ouvrir « Recommandations de nettoyage » : Fichiers temporaires et Corbeille se suppriment sans risque.", "Dossier Téléchargements : vérifier son contenu avant de cocher, ce sont tes propres fichiers.", "Désinstaller les jeux et logiciels inutilisés (Paramètres → Applications).", "Activer l'« Assistant Stockage » pour un ménage automatique.", "Pour voir ce qui prend de la place : WizTree (gratuit, page Téléchargements)."],
+    precautions: ["Ne jamais supprimer à la main des fichiers dans C:\\Windows ou Program Files.", "Sauvegarder les fichiers importants avant un grand ménage."]
+  },
+  {
+    id: "win-mises-a-jour", video: "windows-update", titre: "Windows Update : vérifier que ton PC est à jour", cats: ["windows"], icone: "🛡️", niveau: 1,
+    symptome: "Windows signale des mises à jour en attente, ou tu ne sais pas si ton PC est bien protégé.",
+    causes: ["Mises à jour en pause ou reportées", "Redémarrage jamais fait après une mise à jour", "Pas assez d'espace disque pour les télécharger"],
+    verifs: ["Win + I → Windows Update : lire le message en haut", "Garder au moins 20 Go libres sur C:"],
+    etapes: ["Win + I → Windows Update → « Rechercher des mises à jour ».", "Installer, puis redémarrer le PC (un simple arrêt ne suffit pas toujours).", "Options avancées → Mises à jour facultatives : on y trouve souvent des pilotes.", "Si une mise à jour bloque : Système → Résolution des problèmes → Autres utilitaires de résolution des problèmes → Windows Update.", "Mettre aussi à jour le pilote graphique (NVIDIA App ou AMD Adrenalin)."],
+    precautions: ["Ne jamais éteindre le PC pendant l'installation d'une mise à jour.", "Ne télécharger les mises à jour que depuis Windows Update ou le site officiel du fabricant."]
+  },
+  {
+    id: "win-winget", video: "winget", titre: "Mettre à jour tous ses logiciels avec winget", cats: ["windows"], icone: "💻", niveau: 1,
+    symptome: "Tes logiciels ne sont pas à jour, et les mettre à jour un par un prend du temps.",
+    causes: ["Beaucoup de logiciels n'ont pas de mise à jour automatique"],
+    verifs: ["winget est déjà intégré à Windows 10 et 11 récents (« Programme d'installation d'application »)"],
+    etapes: ["Clic droit sur Démarrer → Terminal (administrateur).", "Taper winget upgrade : la liste des mises à jour disponibles s'affiche.", "Taper winget upgrade --all : tout se met à jour d'un coup.", "Pour un seul logiciel : winget upgrade suivi de l'Id affiché dans la liste.", "Redémarrer le PC à la fin."],
+    precautions: ["Fermer les logiciels avant de lancer la mise à jour.", "Certains logiciels ne sont pas reconnus : les mettre à jour à la main.", "Si la commande winget est introuvable : mettre à jour « Programme d'installation d'application » dans le Microsoft Store."]
+  },
+  {
+    id: "co-manette-derive", video: "manette-derive", titre: "Manette qui dérive (stick drift)", cats: ["ps", "xbox", "nintendo"], icone: "🎮", niveau: 2,
+    symptome: "Le personnage ou la caméra bouge tout seul alors qu'on ne touche pas au stick.",
+    causes: ["Usure du module du stick", "Poussière ou saleté sous le capuchon du stick", "Calibrage décalé", "Manette pas à jour"],
+    verifs: ["Le problème existe-t-il dans tous les jeux ?", "Tester la manette sur un autre appareil (PC ou autre console)"],
+    etapes: ["Mettre à jour la manette (paramètres Accessoires ou Manettes de la console).", "Recalibrer le stick : Switch, Paramètres → Manettes et capteurs → Calibrer les sticks ; PC, Win + R → joy.cpl.", "Manette éteinte : souffler de l'air sec autour du stick en le faisant tourner.", "Dans le jeu, augmenter la « zone morte » du stick si l'option existe.", "Manette achetée neuve il y a moins de 2 ans : faire jouer la garantie légale.", "En dernier recours : remplacer le module du stick."],
+    precautions: ["Ouvrir la manette annule la garantie.", "Ne pas pulvériser de liquide dans le stick.", "Le remplacement d'un stick nécessite souvent de la soudure."],
     diag: { type: "console", id: "c-manette" }
   }
 ];

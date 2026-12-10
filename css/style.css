@@ -1058,6 +1058,20 @@ kbd { padding: 1px 6px; border-radius: 5px; border: 1px solid var(--bordure); ba
 .short-texte strong { line-height: 1.3; }
 .short-lien { color: #ff6b6b; font-weight: 600; font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { .short-vignette, .short-play { transition: none; } }
+/* Short + lien vers le guide (accueil et page « Vu en Short ») */
+.short-bloc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.short-guide { font-weight: 600; font-size: .9rem; color: var(--bleu-clair); text-decoration: none; }
+.short-guide:hover { text-decoration: underline; }
+.shorts-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 24px 16px; }
+@media (max-width: 899px) {
+  .shorts-rangee .short-bloc { flex: 0 0 42%; scroll-snap-align: start; }
+  .shorts-rangee .short-bloc .short-carte { flex-basis: auto; }
+}
+@media (max-width: 599px) {
+  .shorts-rangee .short-bloc { flex-basis: 62%; }
+  .shorts-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+}
+.shorts-tous { margin-top: 14px; text-align: right; }
 
 /* ---------- Bouton « remonter en haut » ---------- */
 .btn-haut { position: fixed; z-index: 50; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
