@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "17/12/2026",
-  prochain: "2026-12-18T17:00:00+01:00",
+  maj: "18/12/2026",
+  prochain: "2026-12-19T17:00:00+01:00",
   jeux: [
+    { titre: "PlateUp!", debut: "2026-12-18T17:00:00+01:00", fin: "2026-12-19T16:59:00+01:00",
+      resume: "Cuisine et gestion de restaurant en coop : seul ou jusqu'à 4 joueurs, en ligne ou sur le même écran." },
     { titre: "My Time at Sandrock", debut: "2026-12-17T17:00:00+01:00", fin: "2026-12-18T16:59:00+01:00",
       resume: "Simulation de vie RPG : construis, fabrique et cultive dans une ville du désert, après l'apocalypse." },
     { titre: "Skull and Bones – Édition Deluxe", debut: "2026-12-10T17:00:00+01:00", fin: "2026-12-17T16:59:00+01:00",
