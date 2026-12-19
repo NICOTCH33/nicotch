@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "18/12/2026",
-  prochain: "2026-12-19T17:00:00+01:00",
+  maj: "19/12/2026",
+  prochain: "2026-12-20T17:00:00+01:00",
   jeux: [
+    { titre: "1000xRESIST", debut: "2026-12-19T17:00:00+01:00", fin: "2026-12-20T16:59:00+01:00",
+      resume: "Aventure narrative de science-fiction, saluée par la critique (94 % d'avis positifs)." },
     { titre: "PlateUp!", debut: "2026-12-18T17:00:00+01:00", fin: "2026-12-19T16:59:00+01:00",
       resume: "Cuisine et gestion de restaurant en coop : seul ou jusqu'à 4 joueurs, en ligne ou sur le même écran." },
     { titre: "My Time at Sandrock", debut: "2026-12-17T17:00:00+01:00", fin: "2026-12-18T16:59:00+01:00",
