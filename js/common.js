@@ -204,41 +204,109 @@
 
   /* ---------- Shorts YouTube (vignette légère, sans lecteur ni cookie : le clic ouvre YouTube) ----------
      Pour ajouter un Short : une ligne ici + sa vignette assets/shorts/<cle>.webp (360 × 640).
-       yt    : identifiant YouTube (la fin de l'adresse youtube.com/shorts/XXXX). Vide = lien vers la chaîne.
-       date  : jour de publication "AAAA-MM-JJ" : le Short n'apparaît sur le site qu'à partir de ce jour.
-       fiche : la page du site qui donne le guide complet. */
+       yt    : identifiant YouTube (la fin de l'adresse youtube.com/shorts/XXXX). Vide = le lien cherche le titre sur la chaîne.
+       date  : jour de publication "AAAA-MM-JJ" ; heure : "18:00" si absente. Le Short n'apparaît sur le site qu'à partir de là.
+       cat   : news, retro, linux, claude ou jeux. Absente = dépannage et astuces.
+       fiche : (facultatif) la page qui donne le guide complet ; lien : (facultatif) le texte de ce lien.
+       cherche : (facultatif) mots à chercher sur la chaîne si yt est vide et que le titre YouTube est différent. */
   ND.SHORTS = {
-    "144hz":          { yt: "4HO9YCP5t_M", date: "2026-11-01", titre: "Ton écran 144 Hz tourne peut-être à 60 Hz", fiche: "fiche-perf-ecran-144hz.html" },
-    "chauffe":        { yt: "89yxLlYIa5w", date: "2026-11-01", titre: "Ton PC chauffe ? 3 signes qui ne trompent pas", fiche: "fiche-temp-depoussierage.html" },
-    "bips":           { yt: "Ih_jka8Zj9I", date: "2026-11-01", titre: "Ton PC bipe au démarrage ? Voici ce que ça veut dire", fiche: "bips.html" },
-    "alim":           { yt: "wUb1OGKmsvk", date: "2026-11-01", titre: "Quelle alim pour ta carte graphique ?", fiche: "alimentation.html" },
-    "logiciels":      { yt: "DTJPeLcG-rw", date: "2026-11-01", titre: "5 logiciels gratuits pour ton PC", fiche: "telechargements.html" },
-    "ssd-pilotes":    { yt: "", date: "2026-11-26", titre: "Ton pilote graphique use ton SSD ?", fiche: "fiche-stock-pilote-ecritures.html" },
-    "pc-rame":        { yt: "", date: "2026-12-03", titre: "Ton PC rame ? Trouve le coupable en 10 s", fiche: "fiche-win-lenteur.html" },
-    "stockage":       { yt: "", date: "2026-12-06", titre: "Disque plein ? Libère des Go en 30 secondes", fiche: "fiche-win-disque-plein.html" },
-    "windows-update": { yt: "", date: "2026-12-08", titre: "Ton PC est-il vraiment à jour ?", fiche: "fiche-win-mises-a-jour.html" },
-    "crystaldiskinfo":{ yt: "", date: "2026-12-10", titre: "Ton disque va-t-il lâcher ? Vérifie gratuitement", fiche: "fiche-stock-sante-disque.html" },
-    "effets-visuels": { yt: "", date: "2026-12-13", titre: "Windows plus réactif en 1 réglage", fiche: "fiche-perf-effets-visuels.html" },
-    "pc-allume":      { yt: "", date: "2026-12-20", titre: "Ton PC ne s'allume plus ? 3 vérifs avant de paniquer", fiche: "fiche-pc-pas-de-courant.html" },
-    "aucun-signal":   { yt: "", date: "2026-12-22", titre: "Écran noir « Aucun signal » ? 3 causes fréquentes", fiche: "fiche-ecran-pas-de-signal.html" },
+    // Dépannage et astuces
+    "chauffe": { yt: "89yxLlYIa5w", date: "2026-11-01", titre: "Ton PC chauffe ? 3 signes qui ne trompent pas", fiche: "fiche-temp-depoussierage.html" },
+    "bips": { yt: "Ih_jka8Zj9I", date: "2026-11-17", titre: "Ton PC bipe au démarrage ? Voici ce que ça veut dire", fiche: "bips.html" },
+    "alim": { yt: "wUb1OGKmsvk", date: "2026-11-19", titre: "Quelle alim pour ta carte graphique ?", fiche: "alimentation.html" },
+    "logiciels": { yt: "DTJPeLcG-rw", date: "2026-11-21", titre: "5 logiciels gratuits pour ton PC", fiche: "telechargements.html" },
+    "144hz": { yt: "4HO9YCP5t_M", date: "2026-11-24", titre: "Ton écran 144 Hz tourne peut-être à 60 Hz", fiche: "fiche-perf-ecran-144hz.html" },
+    "ram-expo": { yt: "veaMjGatrIE", date: "2026-11-26", titre: "Ta RAM tourne moins vite que prévu ?", fiche: "fiche-perf-ram-expo.html" },
+    "ssd-pilotes": { yt: "aj5RFzkwwFw", date: "2026-11-26", titre: "Ton pilote graphique use ton SSD ?", fiche: "fiche-stock-pilote-ecritures.html" },
+    "demarrage": { yt: "wr4as_GUAv4", date: "2026-11-29", titre: "PC lent au démarrage ? Fais le ménage en 20 s", fiche: "fiche-perf-applis-demarrage.html" },
+    "pc-rame": { yt: "Rgf56-afn5A", date: "2026-12-03", titre: "Ton PC rame ? Trouve le coupable en 10 s", fiche: "fiche-win-lenteur.html" },
+    "stockage": { yt: "zs2x3Dz5xX4", date: "2026-12-06", titre: "Disque plein ? Libère des Go en 30 secondes", fiche: "fiche-win-disque-plein.html" },
+    "windows-update": { yt: "Qws9dnlcUNU", date: "2026-12-08", titre: "Ton PC est-il vraiment à jour ?", fiche: "fiche-win-mises-a-jour.html" },
+    "crystaldiskinfo": { yt: "CdoESdVdXFA", date: "2026-12-10", titre: "Ton disque va-t-il lâcher ? Vérifie gratuitement", fiche: "fiche-stock-sante-disque.html" },
+    "effets-visuels": { yt: "-SDNMfycU5c", date: "2026-12-13", titre: "Windows plus réactif en 1 réglage", fiche: "fiche-perf-effets-visuels.html" },
+    "piege-pc-noel": { yt: "xQtNhu1D4hc", date: "2026-12-16", titre: "Un PC « gaming » à offrir ? Attention à ces 4 pièges", fiche: "config-pc.html", lien: "🖥️ Mes configs PC" },
+    "pc-allume": { yt: "a-LUMevYJsw", date: "2026-12-20", titre: "Ton PC ne s'allume plus ? 3 vérifs avant de paniquer", fiche: "fiche-pc-pas-de-courant.html" },
+    "aucun-signal": { yt: "", date: "2026-12-22", titre: "Écran noir « Aucun signal » ? 3 causes fréquentes", fiche: "fiche-ecran-pas-de-signal.html", cherche: "aucun signal" },
     "manette-derive": { yt: "", date: "2026-12-24", titre: "Ta manette dérive ? 3 choses à tester", fiche: "fiche-co-manette-derive.html" },
     "console-eteint": { yt: "", date: "2026-12-27", titre: "Ta PS5 ou Xbox s'éteint toute seule ?", fiche: "fiche-co-surchauffe.html" },
-    "ram-expo":       { yt: "", date: "2026-12-29", titre: "Ta RAM tourne moins vite que prévu ?", fiche: "fiche-perf-ram-expo.html" },
-    "pc-redemarre":   { yt: "", date: "2026-12-31", titre: "Ton PC redémarre tout seul ? Trouve le coupable", fiche: "fiche-pc-redemarre.html" },
-    "mode-alim":      { yt: "", date: "2027-01-03", titre: "Windows bride ton PC ? Le réglage caché #2", fiche: "fiche-perf-mode-alimentation.html" },
-    "winget":         { yt: "", date: "2027-01-05", titre: "Mets à jour TOUS tes logiciels en 1 commande", fiche: "fiche-win-winget.html" },
-    "applis-cachees": { yt: "", date: "2027-01-07", titre: "Des applis tournent en cachette sur ton PC ?", fiche: "fiche-perf-applis-demarrage.html" }
+    "pc-redemarre": { yt: "", date: "2026-12-31", titre: "Ton PC redémarre tout seul ? Trouve le coupable", fiche: "fiche-pc-redemarre.html" },
+    "mode-alim": { yt: "", date: "2027-01-03", titre: "Windows bride ton PC ? Le réglage caché #2", fiche: "fiche-perf-mode-alimentation.html" },
+    "winget": { yt: "", date: "2027-01-05", titre: "Mets à jour TOUS tes logiciels en 1 commande", fiche: "fiche-win-winget.html" },
+    "applis-cachees": { yt: "", date: "2027-01-07", titre: "Des applis tournent en cachette sur ton PC ?", fiche: "fiche-perf-applis-demarrage.html" },
+    "npc-bitlocker": { yt: "", date: "2027-01-10", titre: "Nouveau PC 1/5 : note ta clé de récupération", cherche: "Ton PC neuf peut te bloquer dehors" },
+    "npc-materiel": { yt: "", date: "2027-01-12", titre: "Nouveau PC 2/5 : as-tu reçu le bon matériel ?", cherche: "Ton PC neuf, c'est bien celui que tu as payé" },
+    "npc-pilotes": { yt: "", date: "2027-01-14", titre: "Nouveau PC 3/5 : les bons pilotes", cherche: "PC neuf : Windows Update ne suffit PAS" },
+    "npc-pubs": { yt: "", date: "2027-01-16", titre: "Nouveau PC 4/5 : vire les pubs et logiciels d'essai", cherche: "Ton PC neuf est plein de pubs" },
+    "npc-restauration": { yt: "", date: "2027-01-18", titre: "Nouveau PC 5/5 : le point de restauration", cherche: "Le réglage qui sauve ton PC" },
+    // News hardware
+    "news-rx9060xt": { yt: "hQdym7rTNS8", date: "2026-11-30", cat: "news", titre: "Une carte à 300 $ bat le record du monde… mais il y a un piège" },
+    "news-rtx60": { yt: "DCXtvWE2mMA", date: "2026-12-02", cat: "news", titre: "RTX 60 : le message mystère « 2 3 4 6 »" },
+    "news-gigabyte-rgb": { yt: "6y5qtVziQiM", date: "2026-12-02", cat: "news", titre: "Son PC ramait à cause… du RGB" },
+    "news-intel-series4": { yt: "nfTuh68YUhc", date: "2026-12-04", cat: "news", titre: "Intel lance le compte à rebours : 28 cœurs ?" },
+    "news-prix-gpu": { yt: "24v7oJV-lbM", date: "2026-12-04", cat: "news", titre: "La RTX 5090 baisse… à 6 700 $" },
+    "news-steam-rtx5070": { yt: "4EvtSa91M0Y", date: "2026-12-08", cat: "news", titre: "La RTX 3060 perd sa couronne sur Steam" },
+    "news-amd-cto": { yt: "H6D93XEs9w4", date: "2026-12-08", cat: "news", titre: "AMD : moins de PC = plus de RAM pour les serveurs" },
+    "news-ventes-pc-2005": { yt: "7yR_03dNVv8", date: "2026-12-09", cat: "news", titre: "2027 : pire année pour les PC depuis 2005" },
+    "news-intel-core2000": { yt: "RzpJn4rIVsc", date: "2026-12-09", cat: "news", titre: "Intel ressort la DDR4 avec les Core 2000" },
+    "news-rtx5090-sav": { yt: "W9Rf8gP22M4", date: "2026-12-10", cat: "news", titre: "Sa RTX 5090 part en SAV… et finit à la poubelle" },
+    "news-msi-comptes": { yt: "v-tyxSkxZn8", date: "2026-12-10", cat: "news", titre: "Compte MSI ? Change ton mot de passe" },
+    "news-faux-9800x3d": { yt: "7I0xEFCAwiM", date: "2026-12-11", cat: "news", titre: "Faux Ryzen 9800X3D : le capot était à l'envers" },
+    "news-ram-baisse": { yt: "H-YpeSa5LTQ", date: "2026-12-11", cat: "news", titre: "La RAM baisse enfin… mais pas en magasin" },
+    "news-epic-jeux-gratuits": { yt: "3JyNuN-YmWY", date: "2026-12-14", cat: "news", titre: "Des jeux PC gratuits chaque jour (et pour toujours)", fiche: "jeu-gratuit.html", lien: "🎁 Le jeu du jour" },
+    "news-ia-ssd-210to": { yt: "dWBXwH2GJVg", date: "2026-12-15", cat: "news", titre: "Une IA de Google a écrit 210 To sur un SSD", fiche: "fiche-stock-sante-disque.html" },
+    "news-fausse-ram": { yt: "hvhrJG6Ljbg", date: "2026-12-16", cat: "news", titre: "Il commande de la fausse RAM et reçoit la vraie à 658 $", fiche: "fiche-perf-ram-expo.html" },
+    "news-win11-cpu": { yt: "1ydCYV1b7Wo", date: "2026-12-19", cat: "news", titre: "Ton CPU bloqué à 1,15 GHz sous Windows 11 ?", fiche: "fiche-temp-surveiller.html" },
+    "news-pc-849": { yt: "VJOAbhtXrcE", date: "2026-12-21", cat: "news", titre: "PC gamer à 849 $… avec 4 Go de VRAM", fiche: "config-pc.html", lien: "🖥️ Mes configs PC" },
+    // Rétro sur PC (samedi 10 h)
+    "retro-retroarch": { yt: "9fzCacQ9AAM", date: "2026-12-05", cat: "retro", titre: "Toutes tes consoles rétro dans UN seul logiciel : RetroArch" },
+    "retro-retrobat": { yt: "tKEc8Y0pD4s", date: "2026-12-13", cat: "retro", titre: "Le rétro gaming facile sous Windows avec RetroBat" },
+    "retro-esde": { yt: "BbUN6qauJuw", date: "2026-12-19", cat: "retro", titre: "ES-DE : une interface de console pour tous tes émulateurs" },
+    "retro-batocera": { yt: "", date: "2026-12-26", heure: "10:00", cat: "retro", titre: "Batocera : transforme un vieux PC en console rétro", cherche: "Batocera" },
+    "retro-recalbox": { yt: "", date: "2027-01-02", heure: "10:00", cat: "retro", titre: "Recalbox : le rétro le plus simple", cherche: "Recalbox" },
+    "retro-comparatif": { yt: "", date: "2027-01-09", heure: "10:00", cat: "retro", titre: "Recalbox, RetroBat ou Batocera : lequel choisir ?", cherche: "Recalbox RetroBat Batocera" },
+    // Linux
+    "linux-global": { yt: "duVJETBHiLw", date: "2026-12-14", cat: "linux", titre: "Ton PC ne passe pas à Windows 11 ? Pense à Linux", fiche: "linux.html", lien: "🐧 Le guide Linux" },
+    "linux-mint": { yt: "0hwsvzZJjgE", date: "2026-12-15", cat: "linux", titre: "Quitter Windows ? Commence par Linux Mint", fiche: "linux.html#d-mint", lien: "🐧 Le guide Linux" },
+    "linux-bazzite": { yt: "p5E5dcL-4QQ", date: "2026-12-16", cat: "linux", titre: "Jouer sous Linux ? Oui, avec Bazzite", fiche: "linux.html#d-bazzite", lien: "🐧 Le guide Linux" },
+    "linux-glf-os": { yt: "X1AQrXoGvfg", date: "2026-12-17", cat: "linux", titre: "GLF OS : le Linux gaming made in France", fiche: "linux.html#d-glf", lien: "🐧 Le guide Linux" },
+    // Claude pour débutants (mercredi 15 h)
+    "claude-01": { yt: "UlYH8QNSCuE", date: "2026-12-16", cat: "claude", titre: "Claude, l'IA expliquée en 30 secondes", fiche: "https://www.youtube.com/watch?v=lMiVXeWTP3o", lien: "🎬 La vidéo complète" },
+    "claude-02": { yt: "", date: "2026-12-23", heure: "15:00", cat: "claude", titre: "Pourquoi Claude te répond à côté" },
+    "claude-03": { yt: "", date: "2026-12-30", heure: "15:00", cat: "claude", titre: "Trouve la panne de ton PC avec l'IA" },
+    "claude-04": { yt: "", date: "2027-01-06", heure: "15:00", cat: "claude", titre: "Un site web sans coder ? Avec l'IA c'est possible" },
+    "claude-05": { yt: "", date: "2027-01-13", heure: "15:00", cat: "claude", titre: "Arrête de tout réexpliquer à l'IA" },
+    // Rétro Games du site
+    "jeu-last-track": { yt: "x_DrwBoh6lw", date: "2026-11-22", cat: "jeux", titre: "Last Track : survis aux zombies avec ta bande", fiche: "jouer.html?jeu=last-track", lien: "🎮 Jouer gratuitement" },
+    "jeu-space-run-86": { yt: "hcTU_3x4atc", date: "2026-11-26", cat: "jeux", titre: "192 400 points sur Space Run 86 : tu fais mieux ?", fiche: "jouer.html?jeu=space-run-86", lien: "🎮 Jouer gratuitement" },
+    "jeu-space-run-86-boss": { yt: "ujTZZAopKh0", date: "2026-12-01", cat: "jeux", titre: "Space Run 86 : le boss Jean le Chanteur", fiche: "jouer.html?jeu=space-run-86", lien: "🎮 Jouer gratuitement" }
   };
-  ND.CHAINE_SHORTS = "https://www.youtube.com/@nicotch_fr/shorts";
-  // Shorts déjà publiés, du plus récent au plus ancien
-  ND.shortsPublies = function () {
-    var j = ND.aujourdhui();
-    return Object.keys(ND.SHORTS).filter(function (k) { return ND.SHORTS[k].date <= j; })
-      .sort(function (a, b) { return ND.SHORTS[b].date.localeCompare(ND.SHORTS[a].date); });
+  ND.SHORTS_CATS = [
+    { id: "", nom: "Tous", icone: "🎬" },
+    { id: "astuce", nom: "Dépannage et astuces", icone: "🔧" },
+    { id: "news", nom: "News", icone: "📰" },
+    { id: "retro", nom: "Rétro sur PC", icone: "🕹️" },
+    { id: "linux", nom: "Linux", icone: "🐧" },
+    { id: "claude", nom: "Claude (IA)", icone: "🤖" },
+    { id: "jeux", nom: "Mes jeux", icone: "🎮" }
+  ];
+  ND.CHAINE = "https://www.youtube.com/@nicotch_fr";
+  function momentShort(v) { return v.date + "T" + (v.heure || "18:00"); }
+  function shortVisible(v) {
+    if (v.yt) return v.date <= ND.aujourdhui();
+    // Sans identifiant : on attend l'heure de sortie, sinon la recherche ne trouverait rien
+    var d = new Date();
+    return momentShort(v) <= ND.aujourdhui() + "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  // Shorts déjà publiés, du plus récent au plus ancien (cat facultative)
+  ND.shortsPublies = function (cat) {
+    return Object.keys(ND.SHORTS).filter(function (k) {
+      var v = ND.SHORTS[k];
+      return shortVisible(v) && (!cat || (v.cat || "astuce") === cat);
+    }).sort(function (a, b) { return momentShort(ND.SHORTS[b]).localeCompare(momentShort(ND.SHORTS[a])); });
   };
   ND.htmlShort = function (slug, style) {
-    var v = ND.SHORTS[slug]; if (!v || v.date > ND.aujourdhui()) return "";
-    var url = v.yt ? "https://www.youtube.com/shorts/" + v.yt : ND.CHAINE_SHORTS;
+    var v = ND.SHORTS[slug]; if (!v || !shortVisible(v)) return "";
+    var url = v.yt ? "https://www.youtube.com/shorts/" + v.yt : ND.CHAINE + "/search?query=" + encodeURIComponent(v.cherche || v.titre);
     var img = '<span class="short-vignette"><img src="assets/shorts/' + slug + '.webp" width="360" height="640" alt="" loading="lazy" decoding="async"><span class="short-play" aria-hidden="true">▶</span></span>';
     if (style === "encart") {
       return '<a class="short-encart" href="' + url + '" target="_blank" rel="noopener">' + img +
@@ -247,7 +315,7 @@
     var carte = '<a class="short-carte" href="' + url + '" target="_blank" rel="noopener" aria-label="' + ND.esc(v.titre) + ' (YouTube)">' + img +
       '<span class="short-titre">' + ND.esc(v.titre) + "</span></a>";
     if (style === "guide" && v.fiche) {
-      return '<div class="short-bloc">' + carte + '<a class="short-guide" href="' + v.fiche + '">📖 Le guide complet</a></div>';
+      return '<div class="short-bloc">' + carte + '<a class="short-guide" href="' + v.fiche + '"' + (/^https:/.test(v.fiche) ? ' target="_blank" rel="noopener"' : "") + ">" + ND.esc(v.lien || "📖 Le guide complet") + "</a></div>";
     }
     return carte;
   };
@@ -259,13 +327,25 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-short]"), function (el) {
       el.innerHTML = ND.htmlShort(el.getAttribute("data-short"), "encart");
     });
-    // Accueil : 5 Shorts tirés au hasard à chaque visite
+    // Accueil : 5 Shorts d'astuces tirés au hasard à chaque visite
     Array.prototype.forEach.call(document.querySelectorAll("[data-shorts]"), function (el) {
-      el.innerHTML = melanger(ND.shortsPublies()).slice(0, 5).map(function (s) { return ND.htmlShort(s, "guide"); }).join("");
+      el.innerHTML = melanger(ND.shortsPublies("astuce")).slice(0, 5).map(function (s) { return ND.htmlShort(s, "guide"); }).join("");
     });
-    // Page « Vu en Short » : tous les Shorts publiés, du plus récent au plus ancien
-    Array.prototype.forEach.call(document.querySelectorAll("[data-shorts-tous]"), function (el) {
-      el.innerHTML = ND.shortsPublies().map(function (s) { return ND.htmlShort(s, "guide"); }).join("");
+    // Page « Vu en Short » : tous les Shorts publiés, du plus récent au plus ancien, avec un filtre par catégorie
+    var grille = document.querySelector("[data-shorts-tous]"), zone = document.querySelector("[data-shorts-filtres]");
+    if (!grille) return;
+    function afficher(cat) {
+      grille.innerHTML = ND.shortsPublies(cat).map(function (s) { return ND.htmlShort(s, "guide"); }).join("");
+    }
+    afficher("");
+    if (!zone) return;
+    zone.innerHTML = ND.SHORTS_CATS.filter(function (c) { return ND.shortsPublies(c.id).length; }).map(function (c) {
+      return '<button type="button" class="filtre" data-cat="' + c.id + '" aria-pressed="' + (c.id === "") + '">' + c.icone + " " + ND.esc(c.nom) + " (" + ND.shortsPublies(c.id).length + ")</button>";
+    }).join("");
+    zone.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat]"); if (!b) return;
+      Array.prototype.forEach.call(zone.querySelectorAll("[data-cat]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      afficher(b.getAttribute("data-cat"));
     });
   }
   ND.CLE_HISTO = "nicotch-diag-historique";
