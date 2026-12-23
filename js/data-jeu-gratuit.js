@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "22/12/2026",
-  prochain: "2026-12-23T17:00:00+01:00",
+  maj: "23/12/2026",
+  prochain: "2026-12-24T17:00:00+01:00",
   jeux: [
+    { titre: "Fortune Seller", debut: "2026-12-23T17:00:00+01:00", fin: "2026-12-24T16:59:00+01:00",
+      resume: "Roguelike gothique : tu tiens une boutique d'objets maudits, achète, revends et enchaîne les combos." },
     { titre: "Dungeon Clawler", debut: "2026-12-22T17:00:00+01:00", fin: "2026-12-23T16:59:00+01:00",
       resume: "Roguelike avec une machine à pince : tu attrapes armes et objets pour battre les monstres du donjon." },
     { titre: "Demonic Mahjong", debut: "2026-12-21T17:00:00+01:00", fin: "2026-12-22T16:59:00+01:00",
