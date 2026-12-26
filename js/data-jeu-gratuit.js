@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "25/12/2026",
-  prochain: "2026-12-26T17:00:00+01:00",
+  maj: "26/12/2026",
+  prochain: "2026-12-27T17:00:00+01:00",
   jeux: [
+    { titre: "UNBEATABLE", debut: "2026-12-26T17:00:00+01:00", fin: "2026-12-27T16:59:00+01:00",
+      resume: "Jeu de rythme primé façon anime : joue de la musique dans un monde où elle est interdite." },
     { titre: "DEATHLOOP", debut: "2026-12-25T17:00:00+01:00", fin: "2026-12-26T16:59:00+01:00",
       resume: "FPS dans une boucle temporelle : élimine 8 cibles en une journée, par les créateurs de Dishonored." },
     { titre: "Sea of Stars : Sunset Edition", debut: "2026-12-24T17:00:00+01:00", fin: "2026-12-25T16:59:00+01:00",
