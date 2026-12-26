@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zozo's PacTrix</title>
+  <meta name="description" content="Zozo's PacTrix : un labyrinthe à dévorer, des blocs à empiler, et huit copains dans le rôle du héros ou des fantômes. Jeu gratuit pour Windows.">
+  <link rel="canonical" href="https://www.nicotch.fr/jeux/pactrix/">
+  <!-- Ce que montrent Facebook, WhatsApp... quand on partage le lien -->
+  <meta property="og:title" content="Zozo's PacTrix">
+  <meta property="og:description" content="Mange. Empile. Reboot ! Un jeu d'arcade gratuit pour Windows.">
+  <meta property="og:url" content="https://www.nicotch.fr/jeux/pactrix/">
+  <meta property="og:image" content="https://www.nicotch.fr/jeux/pactrix/images/affiche.jpg">
+  <link rel="icon" href="images/icone.png">
+  <!-- Le style (couleurs, tailles, positions) est dans un fichier à part -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Un dessin réutilisable : la forme du fantôme. script.js la recopie autant de fois qu'il veut. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fantome" viewBox="0 0 100 112">
+    <path d="M3 108V50a47 47 0 0 1 94 0v58l-15.7-14-15.7 14L50 94l-15.600 14-15.7-14z" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ========== 1. L'ACCUEIL ========== -->
+<header class="accueil">
+  <nav>
+    <a href="../../jeux.html">← Tous mes jeux</a>
+    <a href="#jouer">Le jeu</a>
+    <a href="#teaser">Le teaser</a>
+    <a href="#touches">Les touches</a>
+    <a href="#telecharger">Télécharger</a>
+  </nav>
+
+  <div class="scene large">
+    <div class="presentation">
+      <!-- script.js colore chaque lettre du titre -->
+      <h1><span class="mot">Zozo's</span> <span class="mot">PacTrix</span></h1>
+      <p class="slogan">Mange. Empile. Reboot !</p>
+      <p>Ton Zozo dévore un labyrinthe pendant que des blocs tombent du ciel. Joue le glouton, joue les blocs, ou partage le clavier avec un copain.</p>
+      <p class="boutons">
+        <a class="bouton" href="#telecharger">Télécharger le jeu</a>
+        <a class="bouton discret" href="#teaser">Voir le teaser</a>
+      </p>
+    </div>
+
+    <div class="vedette">
+      <img id="grande-tete" src="images/tetes/nicotch.png" alt="Nicotch" width="192" height="192">
+      <p id="cri" aria-live="polite">Nicotch : « Reboot ! »</p>
+      <!-- Les 8 boutons sont fabriqués par script.js -->
+      <div id="choix" role="group" aria-label="Choisis ton Zozo"></div>
+    </div>
+  </div>
+
+  <!-- La poursuite : script.js fait avancer le Zozo choisi et ses fantômes -->
+  <div class="couloir" aria-hidden="true">
+    <div class="gommes" id="gommes"></div>
+    <div class="troupe" id="troupe"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ========== 2. LE JEU ========== -->
+<section id="jouer" class="nuit">
+  <div class="large deux-colonnes">
+    <figure>
+      <img src="images/partie.png" alt="Une partie : le Zozo mange des gommes, quatre fantômes rôdent, une pièce verte tombe et la pile de blocs monte." width="925" height="712">
+      <figcaption>Le labyrinthe et les blocs partagent la même grille.</figcaption>
+    </figure>
+    <div>
+      <h2>Deux jeux dans une seule grille</h2>
+      <h3 class="jaune">Mange</h3>
+      <p>Avale toutes les gommes pour finir la vague. Les blocs sont solides : ton Zozo les contourne, ou en casse un d'un coup de dash.</p>
+      <h3 class="cyan">Empile</h3>
+      <p>Chaque ligne effacée fait peur aux fantômes et protège ton Zozo. Et un fantôme coincé sous une pièce, c'est un fantôme écrasé.</p>
+      <h3 class="rose">Reboot</h3>
+      <p>Quatre lignes d'un coup déclenchent un EMP : les fantômes sont soufflés et des blocs se changent en super gommes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. LE TEASER ET LES MODES ========== -->
+<section id="teaser" class="violet">
+  <div class="large deux-colonnes inverse">
+    <div>
+      <h2>À toi de choisir ton camp</h2>
+      <dl>
+        <dt>Le Zozo</dt>
+        <dd>Tu manges, l'ordinateur pose les blocs.</dd>
+        <dt>Les blocs</dt>
+        <dd>Tu empiles, l'ordinateur mange.</dd>
+        <dt>Chacun son tour</dt>
+        <dd>20 secondes dans un rôle, puis 20 secondes dans l'autre.</dd>
+        <dt>À 2 joueurs</dt>
+        <dd>Un copain au labyrinthe, un copain aux blocs, sur le même PC.</dd>
+        <dt>Les deux à la fois</dt>
+        <dd>Pour ceux qui ont quatre mains.</dd>
+      </dl>
+      <p>Et une surprise t'attend à la vague 2. On ne t'en dit pas plus.</p>
+    </div>
+    <video controls playsinline preload="none" poster="images/teaser.jpg" width="720" height="1280" aria-label="Teaser de Zozo's PacTrix, 34 secondes">
+      <source src="video/teaser.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- ========== 4. LES TOUCHES ========== -->
+<section id="touches" class="jaune-plein">
+  <div class="large">
+    <h2>Les touches</h2>
+    <table>
+      <thead><tr><th>Action</th><th>Clavier</th><th>Manette</th></tr></thead>
+      <tbody>
+        <tr><td>Bouger ton Zozo</td><td><kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Croix ou stick</td></tr>
+        <tr><td>Dash, casse un bloc</td><td><kbd>Maj</kbd></td><td>A</td></tr>
+        <tr><td>Déplacer la pièce</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Croix ou stick</td></tr>
+        <tr><td>Tourner la pièce</td><td><kbd>↑</kbd> <kbd>X</kbd></td><td>A et B</td></tr>
+        <tr><td>Descendre, chute directe</td><td><kbd>↓</kbd> <kbd>Espace</kbd></td><td>Bas, haut</td></tr>
+        <tr><td>Mettre en réserve</td><td><kbd>C</kbd></td><td>X</td></tr>
+        <tr><td>Échanger les rôles</td><td><kbd>Tab</kbd></td><td>LB ou RB</td></tr>
+        <tr><td>Pause</td><td><kbd>Échap</kbd></td><td>Start</td></tr>
+      </tbody>
+    </table>
+    <p>Tout se change dans le jeu : Options, puis Touches.</p>
+  </div>
+</section>
+
+<!-- ========== 5. LE TÉLÉCHARGEMENT ========== -->
+<section id="telecharger" class="nuit">
+  <div class="large deux-colonnes affiche">
+    <img src="images/affiche.jpg" alt="L'affiche du jeu : un Zozo hilare fonce entre les blocs, entouré de sept fantômes effrayés." width="832" height="1248" loading="lazy">
+    <div>
+      <h2>Prêt pour le reboot ?</h2>
+      <p>Version 1.1, gratuite, pour Windows 64 bits. Le fichier pèse 39 Mo.</p>
+      <p><a class="bouton" id="lien-jeu" href="telechargement/ZozosPacTrix.zip" download>Télécharger ZozosPacTrix.zip</a></p>
+      <ol>
+        <li>Fais un clic droit sur le fichier, puis <b>Extraire tout</b>.</li>
+        <li>Ouvre le dossier et double-clique sur <b>Zozo's PacTrix.exe</b>.</li>
+        <li>Si Windows affiche un écran bleu, clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Il ne connaît pas encore ce jeu fait maison.</li>
+        <li>Lance le <b>Tutoriel</b> : cinq petites étapes et tu sais jouer.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="large">
+  <p>Un jeu de Nicotch et des Zozo's, fait avec Godot. Projet de fan, sans lien avec les marques Pac-Man et Tetris.</p>
+</footer>
+
+<!-- Le comportement (clics, animations) est chargé en dernier, quand la page existe déjà -->
+<script src="script.js"></script>
+</body>
+</html>

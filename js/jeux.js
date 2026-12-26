@@ -24,6 +24,8 @@
     return null;
   }
   function cheminJeu(j) { return "jeux/" + j.id + "/index.html"; }
+  // Un jeu à télécharger a sa propre page (champ « page ») ; les autres s'ouvrent dans jouer.html
+  function lienJeu(j) { return j.page ? esc(j.page) : "jouer.html?jeu=" + encodeURIComponent(j.id); }
 
   function vignette(j) {
     if (!j.apercu && j.affiche) {
@@ -55,7 +57,7 @@
     return '<article class="carte jeu-carte">' + vignette(j) +
       '<div class="jeu-corps"><h3>' + esc(j.titre) + "</h3>" + etiquettes(j) +
       "<p>" + esc(j.description || "") + "</p>" +
-      '<a class="btn btn-bleu" href="jouer.html?jeu=' + encodeURIComponent(j.id) + '">▶ Jouer à ' + esc(j.titre) + "</a></div></article>";
+      '<a class="btn btn-bleu" href="' + lienJeu(j) + '">' + (j.page ? "⬇ Découvrir " : "▶ Jouer à ") + esc(j.titre) + "</a></div></article>";
   }
 
   var MESSAGE_VIDE = '<div class="carte vide"><p class="vide-icone" aria-hidden="true">🕹️</p>' +
@@ -68,10 +70,10 @@
       ? '<span class="vitrine-cadre"><img class="vitrine-fond" src="' + esc(j.affiche) + '" alt="" loading="lazy">' +
         '<img class="vitrine-affiche" src="' + esc(j.affiche) + '" alt="Affiche de ' + esc(j.titre) + '" loading="lazy"></span>'
       : '<span class="vitrine-cadre trilogie-sans-affiche"><img src="' + esc(j.apercu) + '" alt="" loading="lazy"><span>' + esc(j.titre) + "</span></span>";
-    return '<li><a class="trilogie-lien vitrine-lien" href="jouer.html?jeu=' + encodeURIComponent(j.id) + '">' +
+    return '<li><a class="trilogie-lien vitrine-lien" href="' + lienJeu(j) + '">' +
       (j.trilogie ? '<span class="trilogie-num">' + j.trilogie + "</span>" : "") + img +
       '<span class="trilogie-titre">' + esc(j.titre) + '</span><span class="trilogie-genre">' + esc(j.genre || "") + "</span>" +
-      '<span class="btn btn-bleu btn-petit">▶ Jouer</span></a></li>';
+      '<span class="btn btn-bleu btn-petit">' + (j.page ? "⬇ Voir" : "▶ Jouer") + '</span></a></li>';
   }
   function trilogie() {
     var zone = document.getElementById("bloc-trilogie");
@@ -87,7 +89,7 @@
     }
     zone.innerHTML = '<div class="vitrine">' +
       groupe('La trilogie <span class="r">Last Track</span>', "La bande contre les zombies, en trois épisodes et trois styles de jeu.", tri, "vitrine-trilogie") +
-      groupe('Les autres <span class="b">aventures</span>', "Une course néon et une quête de chevalier.", autres, "vitrine-solo") +
+      groupe('Les autres <span class="b">aventures</span>', "Un labyrinthe plein de blocs, une course néon et une quête de chevalier.", autres, "vitrine-solo") +
       "</div>";
   }
 
@@ -148,6 +150,7 @@
     var id = new URLSearchParams(location.search).get("jeu");
     var j = idValide(id) ? trouver(id) : null;
     if (j && j.bientot) j = null;
+    if (j && j.page) { location.replace(j.page); return; }
     var zone = document.getElementById("zone-jeu");
     if (!j) {
       document.getElementById("titre-jeu").textContent = "Jeu introuvable";

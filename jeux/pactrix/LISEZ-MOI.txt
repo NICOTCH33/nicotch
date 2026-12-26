@@ -1,0 +1,22 @@
+LE SITE DE ZOZO'S PACTRIX
+
+Pour le voir : double-clique sur index.html. Pas besoin d'internet.
+
+LES 3 FICHIERS A CONNAITRE
+  index.html   le contenu (textes, images, liens) = le châssis et les composants
+  style.css    l'apparence (couleurs, tailles)    = la peinture
+  script.js    le comportement (clics, animation) = l'électronique
+
+3 PETITS ESSAIS (modifie, enregistre, puis F5 dans le navigateur)
+  1. style.css : en haut, change --violet: #4a17b0; en #0b6e8a;
+  2. script.js : change VITESSE = 150 en 400.
+  3. script.js : dans ZOZOS, change le cri de quelqu'un.
+
+METTRE A JOUR LE JEU
+  Après un nouvel export, copie "Zozo's PacTrix.zip" dans le dossier telechargement
+  et renomme-le ZozosPacTrix.zip.
+
+METTRE A JOUR LE TEASER
+  Remplace video/teaser.mp4 en gardant le même nom.
+
+Polices : Silkscreen et Lexend, licence libre SIL OFL (textes dans le dossier polices).

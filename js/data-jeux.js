@@ -30,6 +30,8 @@
      uniteScore     (facultatif) unité affichée après le score (ex. « coups »)
      manette     true si le jeu se joue aussi à la manette
      trilogie    1, 2 ou 3 : place du jeu dans la trilogie Last Track (bloc spécial)
+     page        (facultatif) adresse d'une page de présentation, pour un jeu à télécharger :
+                 le bouton « Jouer » devient « Découvrir » et ouvre cette page
      bientot     true = jeu annoncé mais pas encore jouable (carte « Bientôt disponible »,
                  sans bouton Jouer). Supprimer cette ligne le jour de la sortie.
 
@@ -48,6 +50,19 @@
    }
    ========================================================= */
 window.ND_JEUX = [
+  {
+    id: "pactrix",
+    titre: "Zozo's PacTrix",
+    description: "Ton Zozo dévore un labyrinthe pendant que des blocs tombent du ciel. Choisis ta tête, joue le glouton ou les blocs, seul ou à deux sur le même PC. À télécharger pour Windows.",
+    genre: "Arcade",
+    icone: "🟡",
+    apercu: "jeux/pactrix/apercu.webp",
+    affiche: "jeux/pactrix/affiche.webp",
+    page: "jeux/pactrix/index.html",
+    mobile: false,
+    manette: true,
+    date: "2026-12-26"
+  },
   {
     id: "last-track",
     scores: true,

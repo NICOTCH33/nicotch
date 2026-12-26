@@ -1,0 +1,209 @@
+/* ZOZO'S PACTRIX : le style de la page
+   Pour changer une couleur partout d'un coup, modifie-la ici. */
+:root {
+  --nuit: #12052e;
+  --violet: #4a17b0;
+  --rose: #ff2d78;
+  --jaune: #ffe600;
+  --cyan: #00e5ff;
+  --texte: #f4eeff;
+  color-scheme: dark;
+}
+
+/* Les deux polices : l'une pour les titres (celle du jeu), l'autre pour lire */
+@font-face { font-family: Silkscreen; src: url(polices/silkscreen.ttf); font-display: swap; }
+@font-face { font-family: Lexend; src: url(polices/lexend.woff2); font-weight: 100 900; font-display: swap; }
+
+/* ---------- Réglages de base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--nuit);
+  color: var(--texte);
+  font: 17px/1.6 Lexend, system-ui, sans-serif;
+  overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+h1, h2, h3 { font-family: Silkscreen, monospace; line-height: 1.1; margin: 0; font-weight: 400; }
+h2 { font-size: clamp(28px, 4vw, 46px); margin-bottom: 28px; text-wrap: balance; }
+h3 { font-size: 26px; }
+p { max-width: 60ch; margin: 0 0 20px; }
+
+/* "large" centre le contenu et garde une marge sur les côtés */
+.large { width: min(1200px, 100% - 40px); margin-inline: auto; }
+section { padding-block: clamp(56px, 8vw, 110px); }
+
+.nuit { background: var(--nuit); }
+.violet { background: var(--violet); }
+.jaune-plein { background: var(--jaune); color: var(--nuit); }
+.jaune { color: var(--jaune); }
+.cyan { color: var(--cyan); }
+.rose { color: #ff6fa3; }
+
+/* ---------- Les boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 14px 24px;
+  background: var(--jaune);
+  color: var(--nuit);
+  font-weight: 700;
+  text-decoration: none;
+  /* Le relief d'un bloc : clair en haut à gauche, foncé en bas à droite */
+  box-shadow: inset 4px 4px 0 #fff9b8, inset -4px -4px 0 #c79a00;
+}
+.bouton:hover { background: #fff04d; }
+.bouton:active { box-shadow: inset 4px 4px 0 #c79a00, inset -4px -4px 0 #fff9b8; }
+.discret { background: var(--violet); color: #fff; box-shadow: inset 4px 4px 0 #8d5cf0, inset -4px -4px 0 #2a0a6b; }
+.discret:hover { background: #5b22cc; }
+.boutons { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- 1. L'accueil ---------- */
+.accueil {
+  position: relative;
+  min-height: min(100vh, 860px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(#2a0a6b, #7a1a9c 48%, #d63a86 calc(100% - 170px), #4a0e78 calc(100% - 170px), #14043a);
+}
+/* Le sol quadrillé : deux séries de lignes, couchées par la perspective */
+.accueil::after {
+  content: "";
+  position: absolute;
+  inset: auto -60% 0;
+  height: 170px;
+  background:
+    repeating-linear-gradient(90deg, #ff4fd8 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(#ff4fd8 0 2px, transparent 2px 40px);
+  opacity: .55;
+  transform: perspective(170px) rotateX(48deg);
+  transform-origin: top;
+}
+nav { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; padding: 14px 16px; }
+nav a { padding: 10px 2px; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.scene {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-block: 10px 30px;
+}
+h1 { font-size: clamp(46px, 7.6vw, 104px); letter-spacing: -.04em; line-height: .95; }
+.mot { display: block; white-space: nowrap; }
+.mot i { font-style: normal; text-shadow: 0 .07em 0 #12052e, .03em .1em 0 #12052e; }
+.slogan { font: 400 clamp(20px, 2.6vw, 32px)/1.2 Silkscreen, monospace; margin: 26px 0 16px; }
+.presentation p:not(.slogan) { font-size: 18px; max-width: 44ch; }
+
+.vedette { position: relative; text-align: center; }
+/* Le soleil rayé, derrière la tête */
+.vedette::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -20px;
+  width: min(430px, 100%);
+  aspect-ratio: 1;
+  translate: -50%;
+  border-radius: 50%;
+  background: linear-gradient(#ffd23a, #ff8a3a 45%, #ff2d78);
+  mask: linear-gradient(#000 50%, transparent 0) 0 100% / 100% 26px, linear-gradient(#000 58%, transparent 0);
+}
+#grande-tete { width: min(310px, 70%); margin: 0 auto; image-rendering: pixelated; }
+#cri { margin: 6px auto 14px; padding: 6px 16px; width: fit-content; background: var(--nuit); font-weight: 600; }
+#choix { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; max-width: 520px; margin: auto; }
+#choix button { padding: 4px; border: 3px solid transparent; background: var(--couleur); cursor: pointer; aspect-ratio: 1; }
+#choix button:hover { border-color: #fff; }
+#choix button[aria-pressed=true] { border-color: var(--jaune); outline: 3px solid var(--nuit); }
+#choix img { width: 100%; }
+
+/* La poursuite */
+.couloir { position: relative; z-index: 1; height: 130px; }
+.gommes {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff3b0 6px, transparent 7px) 0 50% / 56px 56px repeat-x;
+}
+.troupe { position: absolute; left: 0; top: 17px; display: flex; gap: 34px; will-change: transform; }
+.troupe > div { position: relative; width: 86px; height: 96px; flex: none; }
+.troupe svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #2b4dff; }
+.troupe img { position: absolute; left: 14%; top: 13%; width: 72%; }
+/* Le Zozo glouton : un disque jaune avec une part de camembert en moins */
+.troupe .glouton { width: 96px; margin-right: 40px; border-radius: 50%; animation: croque .36s steps(1) infinite; }
+.troupe .glouton img { left: 8%; top: 15%; width: 66%; }
+.glouton { background: conic-gradient(transparent 55deg, var(--jaune) 0 125deg, var(--jaune) 0); }
+@keyframes croque {
+  0%   { background: conic-gradient(var(--jaune) 50deg, transparent 0 130deg, var(--jaune) 0); }
+  50%  { background: conic-gradient(var(--jaune) 78deg, transparent 0 102deg, var(--jaune) 0); }
+}
+
+/* ---------- 2 à 5. Les sections ---------- */
+.deux-colonnes { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.inverse { grid-template-columns: 1fr 380px; }
+.affiche { grid-template-columns: 400px 1fr; }
+figure { margin: 0; }
+figure img { width: 100%; border: 3px solid var(--cyan); }
+figcaption { margin-top: 10px; font-size: 15px; color: #c9b8f0; }
+h3 + p { margin-top: 6px; }
+
+dl { margin: 0 0 28px; }
+dt { font-weight: 700; font-size: 20px; color: var(--jaune); }
+dd { margin: 0 0 16px; }
+video { width: 100%; background: var(--nuit); border: 3px solid var(--jaune); }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+th { text-align: left; font-weight: 700; }
+th, td { padding: 11px 12px 11px 0; border-bottom: 2px solid #12052e33; }
+kbd {
+  display: inline-block;
+  min-width: 34px;
+  padding: 3px 9px;
+  margin-block: 2px;
+  background: var(--nuit);
+  color: #fff;
+  font: 600 15px/1.6 Lexend, sans-serif;
+  text-align: center;
+  box-shadow: 0 3px 0 #b39a00;
+}
+
+ol { padding-left: 1.3em; margin: 30px 0 0; max-width: 58ch; }
+li { margin-bottom: 12px; }
+li::marker { color: var(--jaune); font-weight: 700; }
+
+footer { padding-block: 28px; font-size: 15px; color: #c9b8f0; }
+footer p { max-width: none; margin: 0; }
+
+/* ---------- Petits écrans (téléphone, demi-fenêtre) ---------- */
+@media (max-width: 860px) {
+  .scene, .deux-colonnes { grid-template-columns: 1fr; }
+  .scene { gap: 50px; }
+  .presentation { text-align: center; }
+  .presentation p { margin-inline: auto; }
+  .boutons { justify-content: center; }
+  h1 { font-size: clamp(46px, 13.5vw, 104px); }
+  .vedette::before { width: min(340px, 90%); }
+  #grande-tete { width: min(240px, 62%); }
+  video, .affiche > img { width: min(380px, 100%); margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  nav { gap: 0 13px; padding-inline: 8px; font-size: 14px; }
+  #choix { grid-template-columns: repeat(4, 1fr); max-width: 280px; }
+  table { font-size: 14px; }
+  kbd { min-width: 28px; padding: 2px 6px; font-size: 13px; }
+  .bouton { padding: 14px 16px; }
+}
+
+/* Si la personne a demandé moins d'animations dans Windows, on les coupe */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .troupe .glouton { animation: none; }
+}
