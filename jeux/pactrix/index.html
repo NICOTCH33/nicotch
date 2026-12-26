@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://www.nicotch.fr/jeux/pactrix/images/affiche.jpg">
   <link rel="icon" href="images/icone.png">
   <!-- Le style (couleurs, tailles, positions) est dans un fichier à part -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -28,8 +28,8 @@
 <header class="accueil">
   <nav>
     <a href="../../jeux.html">← Tous mes jeux</a>
-    <a href="#jouer">Le jeu</a>
     <a href="#teaser">Le teaser</a>
+    <a href="#jouer">Le jeu</a>
     <a href="#touches">Les touches</a>
     <a href="#telecharger">Télécharger</a>
   </nav>
@@ -63,6 +63,24 @@
 
 <main>
 
+<!-- ========== LE TEASER ========== -->
+<section id="teaser" class="magenta">
+  <div class="large deux-colonnes affiche">
+    <div class="ecran">
+      <video id="video" controls playsinline preload="none" poster="images/teaser.jpg?v=2" width="720" height="1280" aria-label="Teaser de Zozo's PacTrix, 34 secondes">
+        <source src="video/teaser.mp4" type="video/mp4">
+      </video>
+      <!-- Le gros bouton posé sur la vidéo : script.js la lance au clic -->
+      <button type="button" id="lecture" aria-label="Lancer le teaser"><span></span></button>
+    </div>
+    <div>
+      <h2>Regarde le teaser</h2>
+      <p>34 secondes de gommes, de blocs et de copains en fantômes. Monte le son&nbsp;!</p>
+      <p>Et quelqu'un attend dans l'ombre...</p>
+    </div>
+  </div>
+</section>
+
 <!-- ========== 2. LE JEU ========== -->
 <section id="jouer" class="nuit">
   <div class="large deux-colonnes">
@@ -82,10 +100,9 @@
   </div>
 </section>
 
-<!-- ========== 3. LE TEASER ET LES MODES ========== -->
-<section id="teaser" class="violet">
-  <div class="large deux-colonnes inverse">
-    <div>
+<!-- ========== 3. LES FAÇONS DE JOUER ========== -->
+<section id="modes" class="violet">
+  <div class="large">
       <h2>À toi de choisir ton camp</h2>
       <dl>
         <dt>Le Zozo</dt>
@@ -100,10 +117,6 @@
         <dd>Pour ceux qui ont quatre mains.</dd>
       </dl>
       <p>Et une surprise t'attend à la vague 2. On ne t'en dit pas plus.</p>
-    </div>
-    <video controls playsinline preload="none" poster="images/teaser.jpg" width="720" height="1280" aria-label="Teaser de Zozo's PacTrix, 34 secondes">
-      <source src="video/teaser.mp4" type="video/mp4">
-    </video>
   </div>
 </section>
 
@@ -153,6 +166,6 @@
 </footer>
 
 <!-- Le comportement (clics, animations) est chargé en dernier, quand la page existe déjà -->
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

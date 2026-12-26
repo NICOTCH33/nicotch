@@ -1,5 +1,5 @@
 // ZOZO'S PACTRIX : le comportement de la page.
-// Trois petites choses : colorer le titre, choisir son Zozo, animer la poursuite.
+// Quatre petites choses : colorer le titre, choisir son Zozo, animer la poursuite, lancer le teaser.
 
 // ---------- Les données ----------
 // Pour ajouter un Zozo : une image dans images/tetes, puis une ligne ici.
@@ -92,3 +92,8 @@ function image(maintenant) {
 choisir(ZOZOS[3]); // Nicotch au départ
 placer();
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(image);
+
+// ---------- 4. Le bouton Lecture du teaser ----------
+$("lecture").addEventListener("click", () => $("video").play());
+$("video").addEventListener("play", () => { $("lecture").hidden = true; });   // il disparaît pendant la vidéo
+$("video").addEventListener("ended", () => { $("lecture").hidden = false; }); // et revient à la fin
