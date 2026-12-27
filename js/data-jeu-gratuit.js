@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "26/12/2026",
-  prochain: "2026-12-27T17:00:00+01:00",
+  maj: "27/12/2026",
+  prochain: "2026-12-28T17:00:00+01:00",
   jeux: [
+    { titre: "Monument Valley 3", debut: "2026-12-27T17:00:00+01:00", fin: "2026-12-28T16:59:00+01:00",
+      resume: "Puzzles en illusions d'optique : tourne des bâtiments impossibles pour ouvrir un chemin, calme et magnifique." },
     { titre: "UNBEATABLE", debut: "2026-12-26T17:00:00+01:00", fin: "2026-12-27T16:59:00+01:00",
       resume: "Jeu de rythme primé façon anime : joue de la musique dans un monde où elle est interdite." },
     { titre: "DEATHLOOP", debut: "2026-12-25T17:00:00+01:00", fin: "2026-12-26T16:59:00+01:00",
