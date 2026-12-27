@@ -79,7 +79,7 @@ window.ND_CONFIG = {
                    pourquoi: "Kit DDR5 abordable en 2 barrettes (double canal) : le bon choix pour démarrer sur AM5 sans exploser le budget." },
     "ddr5-32":   { type: "ram", nom: "32 Go DDR5-6000 CL30 (2 × 16 Go) — ex. Kingston FURY Beast", ddr: "DDR5", go: 32, barrettes: 2, lien: "",
                    pourquoi: "La quantité et la vitesse idéales pour un PC de jeu AM5." },
-    "ddr5-32-juhor": { type: "ram", nom: "32 Go DDR5-6000 CL38 (2 × 16 Go) — Juhor", ddr: "DDR5", go: 32, barrettes: 2, lien: "https://s.click.aliexpress.com/e/_c4p7enR7", marchand: "AliExpress",
+    "ddr5-32-juhor": { type: "ram", nom: "32 Go DDR5-6000 CL38 (2 × 16 Go) — Juhor", ddr: "DDR5", go: 32, barrettes: 2, lien: "", marchand: "AliExpress",
                    pourquoi: "Kit 32 Go à 6000 MHz très abordable en 2 barrettes (double canal). Pensez à activer le profil EXPO dans le BIOS." },
 
     /* ---------- Cartes graphiques ---------- */
@@ -103,7 +103,7 @@ window.ND_CONFIG = {
                    pourquoi: "Pour viser la 4K sans compromis (beaucoup plus chère)." },
 
     /* ---------- Stockage ---------- */
-    "ssd-1to":   { type: "ssd", nom: "SSD NVMe 1 To — ex. Netac", lien: "https://s.click.aliexpress.com/e/_c4MbDxND", marchand: "AliExpress",
+    "ssd-1to":   { type: "ssd", nom: "SSD NVMe 1 To — ex. Netac", lien: "", marchand: "AliExpress",
                    pourquoi: "NVMe PCIe 4.0 : Windows et les jeux se lancent en quelques secondes." },
     "ssd-2to":   { type: "ssd", nom: "SSD NVMe 2 To — ex. Samsung 990 EVO Plus", lien: "",
                    pourquoi: "2 To, car les jeux récents dépassent souvent 100 Go chacun." },
