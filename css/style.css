@@ -1087,3 +1087,24 @@ kbd { padding: 1px 6px; border-radius: 5px; border: 1px solid var(--bordure); ba
 @media (prefers-reduced-motion: reduce) { .btn-haut { transition: none; } }
 /* Laisse la place au bouton « haut » sous le dernier texte du pied de page */
 .pied { padding-bottom: 76px; }
+
+/* ---------- Le personnage de Nicotch en haut des pages (js/common.js) ---------- */
+.perso { display: flex; align-items: center; justify-content: flex-end; gap: 16px; pointer-events: none; }
+.perso img { display: block; height: 190px; width: auto; filter: drop-shadow(0 0 8px rgba(72, 169, 255, .55)); transform-origin: 50% 100%; animation: perso-entree .6s cubic-bezier(.3, 1.5, .5, 1) both, perso-souffle 3.6s ease-in-out .6s infinite; }
+.perso-bulle { position: relative; max-width: 150px; padding: 10px 14px; border-radius: 14px; background: #fff; color: #0B0F16; font-weight: 700; font-size: .95rem; line-height: 1.3; text-align: center; text-wrap: balance; animation: perso-bulle .35s ease-out .5s both; }
+.perso-bulle::after { content: ""; position: absolute; right: -9px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-right: 0; border-left: 10px solid #fff; }
+@keyframes perso-entree { from { transform: translateY(40px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes perso-souffle { 0%, 100% { transform: none; } 50% { transform: scaleY(1.018) rotate(-1deg); } }
+@keyframes perso-bulle { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 900px) {
+  .titre-page > .avec-perso { position: relative; min-height: 190px; padding-right: 370px; }
+  .titre-page > .avec-perso .perso { position: absolute; right: 20px; bottom: -8px; width: 330px; }
+  .heros > .avec-perso .perso { grid-column: 1 / -1; justify-content: center; margin-top: -20px; }
+}
+@media (max-width: 899px) {
+  .perso { flex-direction: row-reverse; justify-content: flex-end; margin-top: 14px; text-align: left; }
+  .perso img { height: 120px; }
+  .perso-bulle { max-width: 220px; }
+  .perso-bulle::after { right: auto; left: -9px; border: 8px solid transparent; border-left: 0; border-right: 10px solid #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .perso img, .perso-bulle { animation: none; } }

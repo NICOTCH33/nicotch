@@ -416,8 +416,55 @@
     window.addEventListener("scroll", maj, { passive: true }); maj();
   }
 
+  // Le personnage de Nicotch en haut des pages : [pose, phrase]. Poses : salut, cherche, ok, souci
+  var PERSO = {
+    "a-propos.html": ["salut", "Salut, moi c'est Nicotch !"],
+    "alimentation.html": ["cherche", "Combien de watts pour ton PC ? On calcule !"],
+    "bips.html": ["cherche", "Bip bip ? Chut, j'écoute…"],
+    "bons-plans.html": ["ok", "Bien équipé sans se ruiner !"],
+    "config-pc.html": ["ok", "On monte ton PC ensemble ?"],
+    "contact.html": ["salut", "Une question ? Écris‑moi !"],
+    "diagnostic.html": ["cherche", "Raconte‑moi ce qui ne va pas."],
+    "fiches.html": ["cherche", "Quelle panne on répare aujourd'hui ?"],
+    "historique.html": ["ok", "Tes diagnostics sont rangés ici."],
+    "jeu-gratuit.html": ["ok", "Un jeu gratuit, ça ne se refuse pas !"],
+    "jeux.html": ["ok", "Prêt pour une partie ?"],
+    "jouer.html": ["ok", "À toi de jouer !"],
+    "linux.html": ["salut", "Linux, c'est plus facile qu'on le croit !"],
+    "mentions-legales.html": ["souci", "Pas le plus drôle, mais il en faut !"],
+    "outils.html": ["ok", "Sers‑toi, tout est gratuit !"],
+    "reparation.html": ["cherche", "PC ou console ? On va trouver !"],
+    "shorts.html": ["salut", "Tu viens de mes vidéos ? Bienvenue !"],
+    "telechargements.html": ["ok", "Que des sites officiels, promis !"]
+  };
+  // Fiches de dépannage : la phrase dépend de la catégorie (fiche-co-…, fiche-pc-…)
+  var PERSO_FICHES = {
+    co: ["cherche", "Pose la manette, on regarde ça !"],
+    ecran: ["souci", "Écran capricieux ? Ça se répare !"],
+    pc: ["cherche", "On ouvre l'œil, et on cherche !"],
+    perf: ["ok", "On va lui redonner la pêche !"],
+    portable: ["cherche", "On ouvre l'œil, et on cherche !"],
+    reseau: ["cherche", "Le réseau, c'est mon métier !"],
+    stock: ["souci", "Pense à sauvegarder tes fichiers !"],
+    temp: ["souci", "Ouh là, ça chauffe !"],
+    usb: ["cherche", "Le câble d'abord, toujours !"],
+    win: ["souci", "Ah, Windows… On va le calmer !"]
+  };
+  function afficherPerso() {
+    var page = pageCourante().page, f = page.match(/^fiche-([a-z]+)/);
+    var p = PERSO[page] || (f && (PERSO_FICHES[f[1]] || PERSO_FICHES.pc));
+    var zone = document.querySelector(".titre-page > .conteneur, .heros > .conteneur");
+    if (!p || !zone) return;
+    var d = document.createElement("div");
+    d.className = "perso"; d.setAttribute("aria-hidden", "true"); // décor : inutile à la lecture d'écran
+    d.innerHTML = '<span class="perso-bulle">' + ND.esc(p[1]) + '</span><img src="assets/perso/' + p[0] + '.webp" height="190" alt="">';
+    zone.classList.add("avec-perso");
+    zone.appendChild(d);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     construireEntete();
+    afficherPerso();
     construirePied();
     animerApparition();
     remplirShorts();
