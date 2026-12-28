@@ -462,9 +462,32 @@
     zone.appendChild(d);
   }
 
+  // Nombre de téléchargements : clics comptés par GoatCounter (mis à jour toutes les 4 h environ).
+  // data-telechargements = noms des événements séparés par des virgules (un par version), additionnés.
+  // Reste caché sous 10, ou si GoatCounter ne répond pas.
+  function afficherTelechargements() {
+    if (!window.fetch) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-telechargements]"), function (el) {
+      Promise.all(el.getAttribute("data-telechargements").split(",").map(function (nom) {
+        return fetch("https://nicotch.goatcounter.com/counter/" + encodeURIComponent(nom.trim()) + ".json")
+          .then(function (r) {
+            if (r.status === 404) return 0; // version jamais téléchargée
+            if (!r.ok) throw new Error(r.status);
+            return r.json().then(function (d) { return Number(String(d.count || "").replace(/\D/g, "")) || 0; });
+          });
+      })).then(function (t) {
+        var n = t.reduce(function (a, b) { return a + b; }, 0);
+        if (n < 10) return;
+        el.textContent = "🔥 Déjà " + n.toLocaleString("fr-FR") + " téléchargements";
+        el.classList.remove("cache");
+      }).catch(function () { /* compteur indisponible : on n'affiche rien */ });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     construireEntete();
     afficherPerso();
+    afficherTelechargements();
     construirePied();
     animerApparition();
     remplirShorts();
