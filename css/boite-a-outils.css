@@ -1,0 +1,58 @@
+/* Nicotch : page « La boîte à outils Windows » */
+.bao-heros { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .bao-heros { grid-template-columns: 1fr 1.15fr; gap: 44px; } .bao-inverse { grid-template-columns: 1.15fr 1fr; } }
+.bao-heros > * { min-width: 0; }
+.bao-ecran img { display: block; width: 100%; height: auto; border-radius: var(--rayon); border: 1px solid var(--bordure); }
+.titre-page .bao-actions { margin-top: 24px; }
+.bao-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 599px) { .bao-actions .btn { flex: 1 1 100%; } }
+.titre-page .bao-infos { margin-top: 14px; font-size: .95rem; }
+.bao-groupe { margin: 32px 0 4px; }
+.bao-groupe span { margin-left: 8px; font-family: var(--police); font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--texte-doux); }
+.bao-sous { margin: 0 0 14px; }
+.bao-bleu { --neon: #29D3FF; } .bao-violet { --neon: #C77DFF; } .bao-vert { --neon: #3DFFA8; } .bao-rose { --neon: #FF4F8B; }
+.bao-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.bao-liste li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--carte); border: 1px solid var(--neon); border-radius: var(--rayon); }
+.bao-liste img { flex: 0 0 48px; width: 48px; height: 48px; }
+.bao-liste p { margin: 2px 0 0; color: var(--texte-doux); font-size: .95rem; line-height: 1.4; }
+.bao-points { padding-left: 20px; margin: 16px 0 0; display: grid; gap: 8px; }
+.bao-sha { overflow-wrap: anywhere; }
+.bao-fin { margin-top: 24px; }
+
+/* ---------- Bannière néon de l'accueil ---------- */
+@font-face { font-family: "Russo One"; src: url("../assets/polices/RussoOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Press Start 2P"; src: url("../assets/polices/PressStart2P.woff2") format("woff2"); font-display: swap; }
+.neon { padding: 20px 0 0; }
+.neon-lien { position: relative; display: grid; grid-template-columns: 210px 1fr auto; gap: 28px; align-items: center; min-height: 230px; padding: 0 22px 0 24px; border-radius: 16px; border: 2px solid #FF4F8B; color: #fff; text-decoration: none; isolation: isolate;
+  background: linear-gradient(180deg, #12062E 0%, #3B0F5C 48%, #A8216F 81%, #1A0833 82%, #0D0420 100%); }
+.neon-lien:hover { text-decoration: none; border-color: #29D3FF; }
+/* Le halo : on fait varier seulement son opacité, c'est léger pour le téléphone */
+.neon-lien::before { content: ""; position: absolute; inset: -2px; border-radius: 16px; z-index: -1; pointer-events: none; box-shadow: 0 0 18px 2px #FF4F8B, 0 0 48px 6px rgba(199, 125, 255, .75); animation: neon-pulse 2.4s ease-in-out infinite; }
+/* Le sol quadrillé */
+.neon-lien::after { content: ""; position: absolute; inset: 82% 0 0; border-radius: 0 0 14px 14px; z-index: -1; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(90deg, #FF4F8B 0 1px, transparent 1px 56px), repeating-linear-gradient(180deg, #FF4F8B 0 1px, transparent 1px 20px); }
+.neon-perso { align-self: end; display: block; width: 100%; height: 250px; margin-top: -22px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 0 10px rgba(41, 211, 255, .7)); }
+.neon-texte { display: block; padding: 22px 0; min-width: 0; }
+.neon-badge { display: inline-block; padding: 7px 10px 5px; border-radius: 6px; background: #29D3FF; color: #1A0833; font: 400 .7rem/1.2 "Press Start 2P", monospace; }
+.neon-titre { display: block; margin: 12px 0 8px; font: 400 clamp(1.7rem, 3.4vw, 2.7rem)/1.08 "Russo One", "Segoe UI", sans-serif; text-shadow: 0 0 14px rgba(41, 211, 255, .9); }
+.neon-sous { display: block; font-size: 1.08rem; line-height: 1.45; text-shadow: 0 1px 4px #12062E; }
+/* Le bouton : une étiquette « promo » qui grossit et rétrécit doucement */
+.neon-bouton { display: grid; place-content: center; width: 300px; height: 190px; background: url("../assets/boite-a-outils/eclat.svg") center / 100% 100% no-repeat; color: #1A0833; font: 900 1.25rem/1.05 "Inter", "Segoe UI", sans-serif; text-align: center; text-transform: uppercase; animation: neon-eclat 1.2s ease-in-out infinite; }
+.neon-bouton b { display: block; font-size: 1.15em; font-weight: 900; color: #C8000A; }
+@keyframes neon-eclat { 0%, 100% { transform: rotate(-4deg) scale(.94); } 50% { transform: rotate(-4deg) scale(1.06); } }
+@keyframes neon-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (max-width: 899px) {
+  .neon-lien { grid-template-columns: 150px 1fr; gap: 4px 18px; padding: 0 20px 20px 14px; }
+  .neon-perso { height: 210px; }
+  .neon-bouton { grid-column: 1 / -1; justify-self: center; width: 270px; height: 150px; }
+}
+@media (max-width: 599px) {
+  .neon-lien { grid-template-columns: 104px 1fr; padding: 0 14px 16px 8px; gap: 4px 12px; }
+  .neon-perso { height: 168px; margin-top: 0; }
+  .neon-texte { padding: 18px 0 14px; }
+  .neon-badge { font-size: .58rem; }
+  .neon-titre { font-size: 1.45rem; }
+  .neon-sous { font-size: .95rem; line-height: 1.35; }
+  .neon-bouton { width: 260px; height: 150px; font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) { .neon-lien::before { animation: none; opacity: .8; } .neon-bouton { animation: none; transform: rotate(-4deg); } }

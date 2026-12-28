@@ -11,7 +11,7 @@
     { href: "./", label: "Accueil", pages: ["index.html"] },
     { href: "reparation.html", label: "Diagnostic & Réparation", pages: ["reparation.html", "diagnostic.html"] },
     { href: "fiches.html", label: "Fiches de dépannage", pages: ["fiches.html", "shorts.html"] },
-    { href: "outils.html", label: "Boîte à outils", pages: ["outils.html", "alimentation.html", "bips.html", "config-pc.html", "telechargements.html"] },
+    { href: "outils.html", label: "Boîte à outils", pages: ["outils.html", "alimentation.html", "bips.html", "config-pc.html", "telechargements.html", "boite-a-outils-windows.html"] },
     { href: "linux.html", label: "Linux", pages: ["linux.html"] },
     { href: "jeux.html", label: "Rétro Games", pages: ["jeux.html", "jouer.html"] },
     { href: "contact.html", label: "Contact", pages: ["contact.html"] }
