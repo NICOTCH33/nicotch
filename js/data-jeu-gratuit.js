@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "28/12/2026",
-  prochain: "2026-12-29T17:00:00+01:00",
+  maj: "29/12/2026",
+  prochain: "2026-12-30T17:00:00+01:00",
   jeux: [
+    { titre: "The Survivalists", debut: "2026-12-29T17:00:00+01:00", fin: "2026-12-30T16:59:00+01:00",
+      resume: "Survie sur une île déserte : fabrique, explore et dresse des singes pour qu'ils travaillent pour toi, seul ou en coop." },
     { titre: "Alien: Isolation", debut: "2026-12-28T17:00:00+01:00", fin: "2026-12-29T16:59:00+01:00",
       resume: "Horreur culte (92 % d'avis positifs sur Steam) : survis à un alien impossible à tuer sur une station spatiale." },
     { titre: "Monument Valley 3", debut: "2026-12-27T17:00:00+01:00", fin: "2026-12-28T16:59:00+01:00",
