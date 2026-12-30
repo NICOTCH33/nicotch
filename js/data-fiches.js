@@ -4,6 +4,8 @@
    symptome, causes, verifs (vérifications préalables), etapes,
    niveau (1 Facile, 2 Intermédiaire, 3 Avancé), precautions,
    diag (lien vers un diagnostic interactif, facultatif).
+   Facultatifs, pour Google : seo (titre de la page), desc (texte sous le titre),
+   reponse (réponse rapide en haut de page : [situation, réponse]), proches (fiches à montrer en premier).
    ========================================================= */
 window.ND_CATEGORIES = [
   { id: "alim", nom: "Démarrage et alimentation", icone: "⚡" },
@@ -220,23 +222,40 @@ window.ND_FICHES = [
     diag: { type: "console", id: "c-allume-pas", plateforme: "playstation" }
   },
   {
-    id: "co-ps-mode-sans-echec", titre: "Utiliser le mode sans échec PlayStation", cats: ["ps"], icone: "🧰", niveau: 2,
-    symptome: "PS4/PS5 bloquée, pas d'image, disques non lus, plantages.",
-    causes: ["Logiciel système ou base de données endommagés", "Résolution vidéo incompatible"],
-    verifs: ["Avoir un câble USB qui transmet les données pour la manette"],
-    etapes: ["Éteindre complètement la console (voyant éteint).", "Maintenir le bouton d'alimentation : relâcher au deuxième bip (environ 7 secondes).", "Brancher la manette en USB et appuyer sur la touche PS.", "Commencer par « Redémarrer la console », puis selon le cas « Changer la sortie vidéo / la résolution » ou « Reconstruire la base de données ».", "Consulter la page officielle PlayStation sur le mode sans échec pour le détail de chaque option."],
-    precautions: ["Les options « Initialiser » effacent les données de la console : vérifier vos sauvegardes avant.", "Ne jamais couper le courant pendant une opération en mode sans échec."],
+    id: "co-ps-mode-sans-echec", titre: "Mode sans échec PS4, PS5 et PS3 : y entrer et en sortir", cats: ["ps"], icone: "🧰", niveau: 2,
+    seo: "Mode sans échec PS4, PS5, PS3 : comment y entrer et en sortir",
+    desc: "Mode sans échec PS4 et PS5 : maintenir le bouton d'alimentation jusqu'au 2e bip. Comment en sortir, et quelles options effacent tes données.",
+    reponse: [
+      ["Y entrer (PS4 et PS5)", "Console éteinte, maintenir le bouton d'alimentation et le relâcher au deuxième bip, environ 7 secondes après le premier. Brancher la manette en USB et appuyer sur la touche PS."],
+      ["En sortir", "Choisir l'option 1, « Redémarrer »."],
+      ["Bloqué en mode sans échec", "Éteindre la console, la débrancher 20 minutes, puis la rallumer."],
+      ["Manette non reconnue", "Elle doit être branchée en USB, avec un câble qui transmet les données."]
+    ],
+    symptome: "PS4 ou PS5 bloquée, sans image, qui plante, ou qui revient toujours en mode sans échec.",
+    causes: ["Logiciel système ou base de données endommagés", "Mise à jour interrompue", "Résolution que la TV n'accepte pas", "Câble HDMI ou USB défectueux"],
+    verifs: ["Avoir un câble USB qui transmet les données pour la manette", "Vérifier que le câble HDMI est bien enfoncé des deux côtés"],
+    etapes: ["Éteindre la console : maintenir le bouton d'alimentation 3 secondes. Le voyant clignote, puis s'éteint.", "Maintenir de nouveau le bouton et le relâcher au deuxième bip, environ 7 secondes après le premier.", "Brancher la manette en USB et appuyer sur la touche PS.", "Commencer par l'option 1, « Redémarrer ». Pas d'image : option 2, « Changer la résolution » (PS4) ou « Changer la sortie vidéo » (PS5).", "La console revient toujours en mode sans échec : la débrancher 20 minutes et la rallumer. Si ça continue : « Reconstruire la base de données » (PS4), ou « Vider le cache du logiciel système » (PS5).", "PS3 : console éteinte, maintenir le bouton jusqu'à ce qu'elle s'allume puis s'éteigne. Recommencer, et relâcher aux deux bips rapprochés. Brancher la manette en USB et appuyer sur PS.", "PS Vita : console éteinte, maintenir ensemble Power, PS et R environ 5 secondes, et relâcher quand le logo PS apparaît."],
+    precautions: ["Les options « Réinitialiser la PS4 » et « Réinitialiser la PS5 » effacent toutes les données : sauvegarder avant.", "« Restaurer les paramètres par défaut » garde les jeux et les sauvegardes : ne pas confondre.", "PS Vita : formater la carte mémoire ou réinitialiser la console efface aussi les données.", "Ne jamais couper le courant pendant une opération."],
+    proches: ["co-ps-allumage", "co-manette"],
     diag: { type: "console", id: "c-bloque", plateforme: "playstation" }
   },
 
   /* ---------- Xbox ---------- */
   {
-    id: "co-xbox-allumage", titre: "Xbox qui ne démarre plus", cats: ["xbox", "alim"], icone: "🟢", niveau: 1,
-    symptome: "Aucune réaction, ou démarrage incomplet.",
-    causes: ["Prise ou câble", "Bloc d'alimentation externe (Xbox One d'origine)", "Blocage logiciel"],
-    verifs: ["Prise murale directe", "Xbox One d'origine : voyant du bloc d'alimentation (éteint, orange ou blanc)"],
-    etapes: ["Redémarrage complet : bouton Xbox de la console environ 10 secondes, débrancher, patienter au moins 10 secondes, rebrancher.", "Essayer un autre câble compatible si possible.", "Utiliser l'outil de dépannage au démarrage (boutons Couplage + Éjecter, ou Couplage seul sur Series S, puis bouton Xbox).", "Contacter l'assistance Xbox si rien ne change."],
-    precautions: ["Ne pas ouvrir la console ni le bloc d'alimentation."],
+    id: "co-xbox-allumage", titre: "Xbox qui ne s'allume plus ou bloquée au démarrage", cats: ["xbox", "alim"], icone: "🟢", niveau: 1,
+    seo: "Xbox qui ne s'allume plus ou bloquée au démarrage : que faire",
+    desc: "Ta Xbox One ou Series ne s'allume plus, bipe sans démarrer ou reste bloquée sur le logo ? Les étapes à essayer dans l'ordre, sans l'ouvrir.",
+    reponse: [
+      ["Elle ne s'allume pas du tout", "La débrancher, attendre au moins 10 secondes, puis la rebrancher directement sur une prise murale, sans multiprise."],
+      ["Elle bipe mais ne démarre pas", "Le bip montre qu'elle reçoit du courant. Commencer par le redémarrage complet (étape 1)."],
+      ["Elle reste bloquée sur le logo", "Redémarrage complet, puis menu de dépannage au démarrage (étape 3)."]
+    ],
+    symptome: "La Xbox ne réagit pas, bipe sans démarrer, ou reste bloquée sur l'écran de démarrage.",
+    causes: ["Prise, multiprise ou câble d'alimentation", "Bloc d'alimentation externe (Xbox One d'origine)", "Console bloquée ou mise à jour interrompue", "Panne interne"],
+    verifs: ["Brancher sur une prise murale, testée avec un autre appareil", "Xbox One d'origine : regarder le voyant du bloc d'alimentation. Débrancher tout 10 secondes, puis rebrancher seulement le bloc au mur : voyant éteint ou orange clignotant = bloc à remplacer", "Voyant de la console allumé mais écran noir : le problème vient plutôt de l'image, voir la fiche « Console : pas d'image sur la TV » plus bas"],
+    etapes: ["Redémarrage complet : maintenir le bouton Xbox de la console environ 10 secondes, débrancher le câble, attendre au moins 10 secondes, rebrancher et rallumer.", "Débrancher tous les accessoires USB, vérifier que le câble d'alimentation est celui d'origine et qu'il est bien enfoncé des deux côtés.", "Bloquée au démarrage : ouvrir le menu de dépannage. Débrancher la console 30 secondes et la rebrancher. Maintenir les boutons Coupler + Éjecter (Coupler seul sur Series S et One S All-Digital), appuyer sur le bouton Xbox, et garder les boutons enfoncés 10 à 15 secondes, jusqu'au deuxième son.", "Dans ce menu : « Réinitialiser la Xbox », puis « Conserver les jeux et les applications ».", "Toujours rien : contacter l'assistance Xbox."],
+    precautions: ["Ne pas ouvrir la console ni le bloc d'alimentation : risque électrique.", "La remise aux paramètres d'usine efface les comptes, les sauvegardes non synchronisées et les réglages : seulement en dernier recours."],
+    proches: ["co-pas-image", "co-surchauffe"],
     diag: { type: "console", id: "c-allume-pas", plateforme: "xbox" }
   },
 
@@ -298,12 +317,21 @@ window.ND_FICHES = [
     diag: { type: "console", id: "c-bloque" }
   },
   {
-    id: "co-manette", titre: "Manette qui ne se connecte plus", cats: ["ps", "xbox", "nintendo"], icone: "🕹️", niveau: 1,
-    symptome: "Manette éteinte, non reconnue, déconnexions ou stick qui dérive.",
-    causes: ["Batterie ou piles vides", "Appairage perdu", "Câble de charge seulement (sans données)", "Usure du stick"],
-    verifs: ["Charger la manette avec un câble qui transmet les données", "Tester une autre manette"],
-    etapes: ["PlayStation : brancher en USB et appuyer sur PS ; réinitialiser via le petit trou au dos (près de L2).", "Xbox : bouton Couplage de la console, puis bouton Couplage de la manette jusqu'au clignotement rapide.", "Switch : fixer les Joy-Con à la console, ou Manettes > Changer style/ordre ; bouton SYNC pour réinitialiser.", "Mettre à jour la manette depuis les paramètres de la console.", "Dérive : étalonner (Switch), souffler autour du stick, puis garantie ou réparation."],
-    precautions: ["Le remplacement d'un stick nécessite souvent de la soudure."],
+    id: "co-manette", titre: "Manette qui clignote ou ne se connecte pas", cats: ["ps", "xbox", "nintendo"], icone: "🕹️", niveau: 1,
+    seo: "Manette qui clignote ou ne se connecte pas : PS3, PS4, Xbox",
+    desc: "La manette clignote mais ne se connecte pas ? Ce que veut dire le clignotement et comment la reconnecter : PS3, PS4, PS5, Xbox et Switch.",
+    reponse: [
+      ["PS3", "Avec le câble, un clignotement lent veut dire qu'elle charge : c'est normal. Un clignotement rapide veut dire batterie vide. Pour la connecter : PS3 allumée, brancher la manette en USB, puis appuyer sur la touche PS."],
+      ["PS4 et PS5", "Console allumée, brancher la manette avec un câble USB qui transmet les données, puis appuyer sur la touche PS. Toujours rien ? La réinitialiser (étape 2)."],
+      ["Xbox", "Le bouton Xbox qui clignote cherche une console. Appuyer sur le bouton Coupler de la console puis, dans les 20 secondes, maintenir celui de la manette jusqu'à ce que le bouton Xbox clignote. Il reste allumé une fois connecté."],
+      ["Switch", "Fixer les Joy-Con à la console. Manette Pro : la brancher en USB au dock, puis appuyer sur A."]
+    ],
+    symptome: "La manette clignote, reste éteinte, n'est pas reconnue ou se déconnecte toute seule.",
+    causes: ["Batterie ou piles vides", "Manette déjà associée à une autre console, à un téléphone ou à un PC", "Câble qui charge seulement, sans transmettre les données", "Manette bloquée, à réinitialiser"],
+    verifs: ["Charger la manette, ou mettre des piles neuves (Xbox)", "Essayer un autre câble USB : beaucoup de câbles ne font que charger", "Tester une autre manette sur la même console"],
+    etapes: ["PS3, PS4, PS5 : console allumée, brancher la manette en USB et appuyer sur la touche PS. Une fois associée, le câble peut être retiré si la batterie est assez chargée.", "Toujours rien sur PS4 ou PS5 : éteindre la console, débrancher la manette, puis appuyer au moins 5 secondes avec un trombone dans le petit trou au dos (PS5 : à côté du logo Sony). Rebrancher en USB et appuyer sur PS. La manette PS3 a aussi un petit trou de réinitialisation au dos.", "Xbox, si le couplage ne marche pas : maintenir le bouton Xbox de la console environ 10 secondes, la débrancher 30 secondes, la rallumer et recommencer. Essayer aussi la manette en USB, avec un câble qui transmet les données.", "Switch : appuyer une fois sur le bouton SYNC de la manette, puis sur un autre bouton pour la rallumer. Ensuite, menu Manettes > Changer style/ordre pour l'associer de nouveau.", "Mettre à jour la console et la manette, puis réessayer.", "Stick qui bouge tout seul : ce n'est pas un problème de connexion, voir la fiche « Manette qui dérive » plus bas."],
+    precautions: ["Trou de réinitialisation : appuyer doucement, sans forcer.", "Manette encore sous garantie : ne pas l'ouvrir, contacter le fabricant."],
+    proches: ["co-manette-derive"],
     diag: { type: "console", id: "c-manette" }
   },
   /* ---------- Fiches des Shorts (décembre 2026) ---------- */
