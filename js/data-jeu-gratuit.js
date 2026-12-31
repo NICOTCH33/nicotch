@@ -1,9 +1,11 @@
 /* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
-  maj: "30/12/2026",
-  prochain: "2026-12-31T17:00:00+01:00",
+  maj: "31/12/2026",
+  prochain: "2027-01-07T17:00:00+01:00",
   jeux: [
+    { titre: "PAYDAY 3", debut: "2026-12-31T17:00:00+01:00", fin: "2027-01-07T16:59:00+01:00",
+      resume: "Dernier jeu mystère de Noël : un FPS de braquage à jouer jusqu'à 4 en coop, gratuit pendant une semaine." },
     { titre: "Another Crab's Treasure", debut: "2026-12-30T17:00:00+01:00", fin: "2026-12-31T16:59:00+01:00",
       resume: "Soulslike drôle et exigeant (plus de 90 % d'avis positifs) : un crabe qui se bat avec des déchets comme carapace." },
     { titre: "The Survivalists", debut: "2026-12-29T17:00:00+01:00", fin: "2026-12-30T16:59:00+01:00",
