@@ -11,8 +11,8 @@ diagnostic.html     Page du diagnostic interactif (PC : ?type=pc / consoles : ?t
 fiches.html         Bibliothèque des fiches de dépannage (recherche + filtres)
 historique.html     Rapports enregistrés dans le navigateur (consulter, imprimer, effacer)
 a-propos.html       Avertissement, règles de sécurité, confidentialité
-404.html            Page « introuvable » affichée par Netlify
-netlify.toml        Réglages Netlify (en-têtes de sécurité, cache des images)
+404.html            Page « introuvable » affichée par GitHub Pages
+netlify.toml        Anciens réglages Netlify, sans effet sur GitHub Pages
 
 css/style.css       Toute l'apparence du site (couleurs de la charte en haut du fichier)
 
