@@ -265,6 +265,7 @@
     "news-radeon-3d": { yt: "dgG619I08Cs", date: "2026-12-28", heure: "09:00", cat: "news", titre: "7 ans avec le plastique sur sa carte graphique", fiche: "pc-chauffe.html", lien: "🌡️ Ton PC chauffe-t-il trop ?" },
     "news-rtx40-coeurs": { yt: "hf0DY6UIqXs", date: "2026-12-30", heure: "09:00", cat: "news", titre: "RTX 40 : un outil gratuit rallume des cœurs cachés", fiche: "fiche-temp-surveiller.html" },
     "news-sli-rtx5090": { yt: "", date: "2027-01-01", heure: "12:00", cat: "news", titre: "Le SLI revient d'entre les morts sur deux RTX 5090", fiche: "fiche-pc-alim-securite.html", cherche: "SLI RTX 5090" },
+    "news-mtt-s180": { yt: "", date: "2027-01-02", heure: "12:00", cat: "news", titre: "96 Go de mémoire… et au niveau d'une RTX 5060 ?!", fiche: "pc-chauffe.html", lien: "🌡️ Ton PC chauffe-t-il trop ?", cherche: "MTT S180" },
     // Rétro sur PC (samedi 10 h)
     "retro-retroarch": { yt: "9fzCacQ9AAM", date: "2026-12-05", cat: "retro", titre: "Toutes tes consoles rétro dans UN seul logiciel : RetroArch" },
     "retro-retrobat": { yt: "tKEc8Y0pD4s", date: "2026-12-13", cat: "retro", titre: "Le rétro gaming facile sous Windows avec RetroBat" },
