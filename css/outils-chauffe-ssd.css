@@ -1,0 +1,44 @@
+/* Outils « Mon PC chauffe-t-il trop ? » et « HDD ou SSD ? » */
+.champ-duo { grid-template-columns: repeat(2, 1fr); }
+.temp-resultat h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.temp-resultat h3 { margin: 20px 0 8px; font-size: 1.1rem; }
+.temp-resultat > p { margin: 0 0 12px; }
+.temp-resultat ul, .temp-resultat ol { margin: 0; padding-left: 22px; }
+.temp-resultat li { margin-bottom: 6px; }
+.verdict { padding: 14px 16px; border-radius: var(--rayon-btn); border: 1px solid var(--bordure); margin-bottom: 16px; }
+.verdict strong { display: block; font-family: var(--police-titre); font-size: 1.5rem; line-height: 1.2; }
+.verdict-ok { border-color: #2ECC71; background: rgba(46, 204, 113, .1); }
+.verdict-ok strong { color: #5BE08F; }
+.verdict-moyen { border-color: #F2B45A; background: rgba(242, 180, 90, .1); }
+.verdict-moyen strong { color: #F2B45A; }
+.verdict-chaud { border-color: #FF5A62; background: rgba(242, 27, 36, .14); }
+.verdict-chaud strong { color: #FF7A80; }
+.mesure { margin: 0 0 18px; }
+.mesure-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-weight: 600; }
+.mesure-ligne .ok { color: #5BE08F; } .mesure-ligne .moyen { color: #F2B45A; } .mesure-ligne .chaud { color: #FF7A80; }
+.thermo { position: relative; display: flex; height: 12px; margin: 8px 0 6px; border-radius: 6px; }
+.thermo i { display: block; height: 100%; }
+.thermo i:nth-child(1) { background: #2ECC71; border-radius: 6px 0 0 6px; }
+.thermo i:nth-child(2) { background: #F2B45A; }
+.thermo i:nth-child(3) { background: #F21B24; border-radius: 0 6px 6px 0; }
+.thermo b { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px #05070B; }
+.mesure small { color: var(--texte-doux); font-size: .875rem; }
+.table-defile { overflow-x: auto; margin: 0 0 12px; }
+.temp-table { width: 100%; border-collapse: collapse; }
+.temp-table th, .temp-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--bordure); }
+.temp-table thead th { color: var(--texte-doux); font-size: .9rem; }
+.duel { margin-bottom: 20px; } .duel:last-child { margin-bottom: 0; }
+.duel p { margin: 0 0 6px; font-weight: 600; }
+.duel-barre { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 10px; margin-bottom: 6px; font-size: .95rem; }
+.duel-barre > div { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.duel-barre i { display: block; height: 18px; border-radius: 4px; background: var(--rouge); }
+.duel-barre.ssd i { background: var(--bleu); }
+@media (max-width: 599px) {
+  .temp-table thead { display: none; }
+  .temp-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--bordure); }
+  .temp-table th, .temp-table td { display: block; border: 0; padding: 2px 0; }
+  .temp-table td::before { content: attr(data-l) " : "; color: var(--texte-doux); }
+}
+.outil-guide h2 { margin: 36px 0 12px; }
+.outil-guide h2:first-child { margin-top: 0; }
+.outil-guide .meta-rapport { margin-top: 10px; }

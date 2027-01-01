@@ -1,4 +1,4 @@
-/* Page « Jeu gratuit du jour » : affiche le jeu offert en ce moment, le prochain rendez-vous et les jeux passés */
+/* Page « Jeu gratuit du moment » : affiche le jeu offert en ce moment, le prochain rendez-vous et les jeux passés */
 (function () {
   "use strict";
   var D = window.ND_JEUX_GRATUITS; if (!D) return;
@@ -20,11 +20,11 @@
     }).join("");
   } else {
     zone.innerHTML = '<div class="carte carte-bleue"><p class="surtitre">⏳ ENTRE DEUX JEUX</p><h2 style="margin:0 0 8px">Le prochain jeu arrive bientôt</h2>' +
-      '<p>Reviens à 17 h (heure de Paris) : un nouveau jeu est révélé.</p>' +
+      '<p>Epic renouvelle ses jeux gratuits le jeudi à 17 h (heure de Paris). Le jeu en cours est toujours affiché sur leur page.</p>' +
       '<a class="btn btn-bleu" href="' + LIEN + '" target="_blank" rel="noopener">Voir la page Epic Games</a></div>';
   }
   var p = document.getElementById("jeu-prochain");
-  if (D.prochain && new Date(D.prochain) > maintenant) p.innerHTML = "🔔 Prochain jeu mystère révélé le <strong>" + date(D.prochain) + "</strong>.";
+  if (D.prochain && new Date(D.prochain) > maintenant) p.innerHTML = "🔔 Prochain jeu gratuit le <strong>" + date(D.prochain) + "</strong>.";
   else p.hidden = true;
   var l = document.getElementById("jeux-passes");
   if (passes.length) l.innerHTML = '<h2>Déjà offerts (trop tard 😢)</h2><ul>' + passes.map(function (j) {

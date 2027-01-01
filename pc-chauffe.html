@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://nicotch.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://nicotch.goatcounter.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon PC chauffe-t-il trop ? Température normale CPU et GPU – Nicotch</title>
+  <link rel="canonical" href="https://www.nicotch.fr/pc-chauffe.html">
+  <meta name="description" content="Température normale d'un processeur et d'une carte graphique, au repos et en jeu : entrez vos chiffres, l'outil gratuit vous dit si votre PC chauffe trop et quoi faire.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nicotch">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Mon PC chauffe-t-il trop ? Température normale CPU et GPU">
+  <meta property="og:description" content="Température normale d'un processeur et d'une carte graphique, au repos et en jeu : entrez vos chiffres, l'outil gratuit vous dit si votre PC chauffe trop et quoi faire.">
+  <meta property="og:url" content="https://www.nicotch.fr/pc-chauffe.html">
+  <meta property="og:image" content="https://www.nicotch.fr/assets/og-nicotch.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070B">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=20261210">
+  <link rel="stylesheet" href="css/outils-chauffe-ssd.css?v=20261231">
+  <script src="js/common.js?v=20261231" defer></script>
+  <script src="js/pc-chauffe.js?v=20261231" defer></script>
+  <!-- Compteur de visites GoatCounter (sans cookies) -->
+  <script data-goatcounter="https://nicotch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header id="entete"></header>
+
+  <main id="contenu">
+    <section class="titre-page">
+      <div class="conteneur">
+        <p class="meta-rapport"><a href="outils.html">Boîte à outils</a> › Mon PC chauffe-t-il trop ?</p>
+        <h1>🌡️ Mon PC chauffe-t-il trop ?</h1>
+        <p>Entrez les températures que vous avez relevées : l'outil les compare à la limite de votre processeur et de votre carte graphique, puis vous dit quoi faire. Une seule valeur suffit pour commencer.</p>
+        <div class="short-zone" data-short="chauffe"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px">
+      <div class="conteneur alim-grille">
+        <form class="carte alim-form" id="temp-form" onsubmit="return false">
+          <div class="champ">
+            <label class="champ-label" for="cpu">🧠 Processeur</label>
+            <select id="cpu"></select>
+          </div>
+          <div class="champ-ligne champ-duo">
+            <div class="champ"><label class="champ-label" for="cpu-repos">Au repos (°C)</label><input type="number" id="cpu-repos" min="10" max="120" inputmode="numeric" placeholder="ex. 42"></div>
+            <div class="champ"><label class="champ-label" for="cpu-jeu">En jeu (°C)</label><input type="number" id="cpu-jeu" min="10" max="120" inputmode="numeric" placeholder="ex. 74"></div>
+          </div>
+          <div class="champ">
+            <label class="champ-label" for="gpu">🎮 Carte graphique</label>
+            <select id="gpu"></select>
+          </div>
+          <div class="champ-ligne champ-duo">
+            <div class="champ"><label class="champ-label" for="gpu-repos">Au repos (°C)</label><input type="number" id="gpu-repos" min="10" max="120" inputmode="numeric" placeholder="ex. 45"></div>
+            <div class="champ"><label class="champ-label" for="gpu-jeu">En jeu (°C)</label><input type="number" id="gpu-jeu" min="10" max="120" inputmode="numeric" placeholder="ex. 72"></div>
+          </div>
+          <div class="champ" id="zone-hotspot" hidden>
+            <label class="champ-label" for="gpu-hot">Point chaud en jeu, « Hot Spot » (°C, facultatif)</label>
+            <input type="number" id="gpu-hot" min="10" max="125" inputmode="numeric" placeholder="ex. 88">
+          </div>
+          <div>
+            <label class="case-fait"><input type="checkbox" id="portable"> C'est un PC portable</label><br>
+            <label class="case-fait"><input type="checkbox" id="coupe"> Il s'éteint ou redémarre tout seul en jeu</label>
+          </div>
+        </form>
+
+        <div class="carte temp-resultat" id="temp-resultat" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section outil-guide">
+      <div class="conteneur">
+        <h2>📏 Comment relever ses températures ?</h2>
+        <ol>
+          <li>Téléchargez <strong>HWiNFO</strong> ou <strong>HWMonitor</strong> (gratuits) depuis ma page <a href="telechargements.html">Téléchargements</a>.</li>
+          <li><strong>Au repos :</strong> allumez le PC, attendez 10 minutes sans rien lancer, puis notez les valeurs.</li>
+          <li><strong>En jeu :</strong> jouez au moins 10 minutes, puis revenez voir la colonne « Maximum ».</li>
+          <li>Pour le processeur, lisez « CPU Package » (Intel) ou « CPU (Tctl/Tdie) » (AMD). Pour la carte graphique, « GPU Temperature ».</li>
+        </ol>
+
+        <h2>🌡️ Les températures normales, en bref</h2>
+        <div class="table-defile">
+          <table class="temp-table">
+            <thead><tr><th scope="col">Pièce</th><th scope="col">Au repos</th><th scope="col">En jeu</th><th scope="col">À surveiller</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Processeur</th><td data-l="Au repos">30 à 50 °C</td><td data-l="En jeu">60 à 85 °C</td><td data-l="À surveiller">au-dessus de 90 °C</td></tr>
+              <tr><th scope="row">Carte graphique</th><td data-l="Au repos">30 à 55 °C</td><td data-l="En jeu">65 à 85 °C</td><td data-l="À surveiller">au-dessus de 90 °C</td></tr>
+              <tr><th scope="row">SSD NVMe</th><td data-l="Au repos">30 à 50 °C</td><td data-l="En jeu">50 à 70 °C</td><td data-l="À surveiller">au-dessus de 80 °C</td></tr>
+              <tr><th scope="row">Disque dur (HDD)</th><td data-l="Au repos">25 à 45 °C</td><td data-l="En jeu">40 à 50 °C</td><td data-l="À surveiller">au-dessus de 55 °C</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta-rapport">Ce sont des repères généraux. L'outil, lui, tient compte de la limite de votre modèle.</p>
+
+        <h2>🔥 La limite à ne pas atteindre, selon le modèle</h2>
+        <div class="grille grille-2">
+          <div class="carte"><h3>Processeurs</h3><ul class="alim-detail" id="limites-cpu"></ul></div>
+          <div class="carte"><h3>Cartes graphiques</h3><ul class="alim-detail" id="limites-gpu"></ul></div>
+        </div>
+
+        <h2 style="margin-top:32px">💡 Bon à savoir</h2>
+        <div class="grille grille-2">
+          <div class="carte"><h3>Votre PC se protège tout seul</h3><p>À sa limite, un processeur ou une carte graphique ralentit pour refroidir. Si ça ne suffit pas, le PC s'éteint pour éviter la casse. Un jeu qui se met à ramer au bout de 10 minutes peut donc venir de là.</p></div>
+          <div class="carte"><h3>Des ventilateurs arrêtés, c'est souvent normal</h3><p>Au repos, beaucoup de cartes graphiques coupent leurs ventilateurs pour rester silencieuses. Elles affichent alors 45 à 55 °C sans être en panne. Ils doivent repartir en jeu.</p></div>
+        </div>
+        <div class="bandeau-alerte bandeau-info"><strong>D'où viennent ces chiffres ?</strong> Limites : fiches techniques d'Intel, d'AMD et de Nvidia, sauf quand l'outil indique « valeur prudente ». Températures courantes : guides Le Crabe Info et Corsair. Les seuils orange et rouge sont mes repères, avec une marge avant la limite. Vérifié le 31 décembre 2026.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pied"></footer>
+</body>
+</html>

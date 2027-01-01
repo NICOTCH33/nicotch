@@ -1,4 +1,4 @@
-/* Jeux gratuits Epic Games Store : mis à jour par Claude chaque jour (heures de Paris).
+/* Jeux gratuits Epic Games Store : à mettre à jour le jeudi (heures de Paris).
    debut / fin : quand le jeu est gratuit. Le plus récent en premier. */
 window.ND_JEUX_GRATUITS = {
   maj: "31/12/2026",

@@ -25,6 +25,8 @@ js/rapport.js       Fabrication du rapport (utilisé par le diagnostic et l'hist
 js/diagnostic.js    Moteur du diagnostic (questions, Retour, Recommencer, impression, historique)
 js/fiches.js        Recherche et filtres de la bibliothèque
 js/historique.js    Page historique
+pc-chauffe.html     Outil « Mon PC chauffe-t-il trop ? » (js/pc-chauffe.js : limites par modèle)
+hdd-ou-ssd.html     Outil « HDD ou SSD ? » (js/hdd-ou-ssd.js)
 
 reparation.html     Accueil de la section Diagnostic & Réparation
 jeux.html           Section « Nicotch Rétro Games » (catalogue des jeux)

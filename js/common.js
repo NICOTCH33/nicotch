@@ -11,7 +11,7 @@
     { href: "./", label: "Accueil", pages: ["index.html"] },
     { href: "reparation.html", label: "Diagnostic & Réparation", pages: ["reparation.html", "diagnostic.html"] },
     { href: "fiches.html", label: "Fiches de dépannage", pages: ["fiches.html", "shorts.html"] },
-    { href: "outils.html", label: "Boîte à outils", pages: ["outils.html", "alimentation.html", "bips.html", "config-pc.html", "telechargements.html", "boite-a-outils-windows.html"] },
+    { href: "outils.html", label: "Boîte à outils", pages: ["outils.html", "alimentation.html", "bips.html", "config-pc.html", "telechargements.html", "boite-a-outils-windows.html", "pc-chauffe.html", "hdd-ou-ssd.html"] },
     { href: "linux.html", label: "Linux", pages: ["linux.html"] },
     { href: "jeux.html", label: "Rétro Games", pages: ["jeux.html", "jouer.html"] },
     { href: "contact.html", label: "Contact", pages: ["contact.html"] }
@@ -99,6 +99,8 @@
           "<div><h2>Outils, jeux et infos</h2><ul>" +
             '<li><a href="outils.html">Boîte à outils</a></li>' +
             '<li><a href="alimentation.html">Calculateur d\'alimentation</a></li>' +
+            '<li><a href="pc-chauffe.html">Mon PC chauffe-t-il trop ?</a></li>' +
+            '<li><a href="hdd-ou-ssd.html">HDD ou SSD ?</a></li>' +
             '<li><a href="config-pc.html">Config PC</a></li>' +
             '<li><a href="telechargements.html">Téléchargements</a></li>' +
             '<li><a href="linux.html">Linux</a></li>' +
@@ -226,10 +228,10 @@
     "effets-visuels": { yt: "-SDNMfycU5c", date: "2026-12-13", titre: "Windows plus réactif en 1 réglage", fiche: "fiche-perf-effets-visuels.html" },
     "piege-pc-noel": { yt: "xQtNhu1D4hc", date: "2026-12-16", titre: "Un PC « gaming » à offrir ? Attention à ces 4 pièges", fiche: "config-pc.html", lien: "🖥️ Mes configs PC" },
     "pc-allume": { yt: "a-LUMevYJsw", date: "2026-12-20", titre: "Ton PC ne s'allume plus ? 3 vérifs avant de paniquer", fiche: "fiche-pc-pas-de-courant.html" },
-    "aucun-signal": { yt: "", date: "2026-12-22", titre: "Écran noir « Aucun signal » ? 3 causes fréquentes", fiche: "fiche-ecran-pas-de-signal.html", cherche: "aucun signal" },
-    "manette-derive": { yt: "", date: "2026-12-24", titre: "Ta manette dérive ? 3 choses à tester", fiche: "fiche-co-manette-derive.html" },
-    "console-eteint": { yt: "", date: "2026-12-27", titre: "Ta PS5 ou Xbox s'éteint toute seule ?", fiche: "fiche-co-surchauffe.html" },
-    "pc-redemarre": { yt: "", date: "2026-12-31", titre: "Ton PC redémarre tout seul ? Trouve le coupable", fiche: "fiche-pc-redemarre.html" },
+    "aucun-signal": { yt: "jEnxCkyjE0g", date: "2026-12-22", titre: "Écran noir « Aucun signal » ? 3 causes fréquentes", fiche: "fiche-ecran-pas-de-signal.html", cherche: "aucun signal" },
+    "manette-derive": { yt: "g2izNtgjR4U", date: "2026-12-24", titre: "Ta manette dérive ? 3 choses à tester", fiche: "fiche-co-manette-derive.html" },
+    "console-eteint": { yt: "wEE4GkzGfBk", date: "2026-12-27", titre: "Ta PS5 ou Xbox s'éteint toute seule ?", fiche: "fiche-co-surchauffe.html" },
+    "pc-redemarre": { yt: "NBIlyszbW0c", date: "2026-12-31", titre: "Ton PC redémarre tout seul ? Trouve le coupable", fiche: "fiche-pc-redemarre.html" },
     "mode-alim": { yt: "", date: "2027-01-03", titre: "Windows bride ton PC ? Le réglage caché #2", fiche: "fiche-perf-mode-alimentation.html" },
     "winget": { yt: "", date: "2027-01-05", titre: "Mets à jour TOUS tes logiciels en 1 commande", fiche: "fiche-win-winget.html" },
     "applis-cachees": { yt: "", date: "2027-01-07", titre: "Des applis tournent en cachette sur ton PC ?", fiche: "fiche-perf-applis-demarrage.html" },
@@ -238,6 +240,7 @@
     "npc-pilotes": { yt: "", date: "2027-01-14", titre: "Nouveau PC 3/5 : les bons pilotes", cherche: "PC neuf : Windows Update ne suffit PAS" },
     "npc-pubs": { yt: "", date: "2027-01-16", titre: "Nouveau PC 4/5 : vire les pubs et logiciels d'essai", cherche: "Ton PC neuf est plein de pubs" },
     "npc-restauration": { yt: "", date: "2027-01-18", titre: "Nouveau PC 5/5 : le point de restauration", cherche: "Le réglage qui sauve ton PC" },
+    "boite-connexion": { yt: "", date: "2027-01-08", heure: "15:00", titre: "Connexion qui rame ? Trouve où ça coince", fiche: "fiche-reseau-wifi.html", cherche: "Connexion qui rame" },
     // News hardware
     "news-rx9060xt": { yt: "hQdym7rTNS8", date: "2026-11-30", cat: "news", titre: "Une carte à 300 $ bat le record du monde… mais il y a un piège" },
     "news-rtx60": { yt: "DCXtvWE2mMA", date: "2026-12-02", cat: "news", titre: "RTX 60 : le message mystère « 2 3 4 6 »" },
@@ -252,16 +255,21 @@
     "news-msi-comptes": { yt: "v-tyxSkxZn8", date: "2026-12-10", cat: "news", titre: "Compte MSI ? Change ton mot de passe" },
     "news-faux-9800x3d": { yt: "7I0xEFCAwiM", date: "2026-12-11", cat: "news", titre: "Faux Ryzen 9800X3D : le capot était à l'envers" },
     "news-ram-baisse": { yt: "H-YpeSa5LTQ", date: "2026-12-11", cat: "news", titre: "La RAM baisse enfin… mais pas en magasin" },
-    "news-epic-jeux-gratuits": { yt: "3JyNuN-YmWY", date: "2026-12-14", cat: "news", titre: "Des jeux PC gratuits chaque jour (et pour toujours)", fiche: "jeu-gratuit.html", lien: "🎁 Le jeu du jour" },
+    "news-epic-jeux-gratuits": { yt: "3JyNuN-YmWY", date: "2026-12-14", cat: "news", titre: "Des jeux PC gratuits chaque jour (et pour toujours)", fiche: "jeu-gratuit.html", lien: "🎁 Le jeu gratuit du moment" },
     "news-ia-ssd-210to": { yt: "dWBXwH2GJVg", date: "2026-12-15", cat: "news", titre: "Une IA de Google a écrit 210 To sur un SSD", fiche: "fiche-stock-sante-disque.html" },
     "news-fausse-ram": { yt: "hvhrJG6Ljbg", date: "2026-12-16", cat: "news", titre: "Il commande de la fausse RAM et reçoit la vraie à 658 $", fiche: "fiche-perf-ram-expo.html" },
     "news-win11-cpu": { yt: "1ydCYV1b7Wo", date: "2026-12-19", cat: "news", titre: "Ton CPU bloqué à 1,15 GHz sous Windows 11 ?", fiche: "fiche-temp-surveiller.html" },
     "news-pc-849": { yt: "VJOAbhtXrcE", date: "2026-12-21", cat: "news", titre: "PC gamer à 849 $… avec 4 Go de VRAM", fiche: "config-pc.html", lien: "🖥️ Mes configs PC" },
+    "news-raspberry-a30x": { yt: "YQxAppvVdNc", date: "2026-12-24", cat: "news", titre: "Un Raspberry Pi Pico à 5 $ double les cœurs d'une Nvidia", fiche: "fiche-pc-redemarre.html", lien: "🔁 PC qui redémarre ?" },
+    "news-nvidia-overlay": { yt: "cD7jMV1gDes", date: "2026-12-27", heure: "12:00", cat: "news", titre: "1 capture d'écran = 157 Go écrits par l'appli Nvidia", fiche: "fiche-stock-pilote-ecritures.html" },
+    "news-radeon-3d": { yt: "dgG619I08Cs", date: "2026-12-28", heure: "09:00", cat: "news", titre: "7 ans avec le plastique sur sa carte graphique", fiche: "pc-chauffe.html", lien: "🌡️ Ton PC chauffe-t-il trop ?" },
+    "news-rtx40-coeurs": { yt: "hf0DY6UIqXs", date: "2026-12-30", heure: "09:00", cat: "news", titre: "RTX 40 : un outil gratuit rallume des cœurs cachés", fiche: "fiche-temp-surveiller.html" },
+    "news-sli-rtx5090": { yt: "", date: "2027-01-01", heure: "12:00", cat: "news", titre: "Le SLI revient d'entre les morts sur deux RTX 5090", fiche: "fiche-pc-alim-securite.html", cherche: "SLI RTX 5090" },
     // Rétro sur PC (samedi 10 h)
     "retro-retroarch": { yt: "9fzCacQ9AAM", date: "2026-12-05", cat: "retro", titre: "Toutes tes consoles rétro dans UN seul logiciel : RetroArch" },
     "retro-retrobat": { yt: "tKEc8Y0pD4s", date: "2026-12-13", cat: "retro", titre: "Le rétro gaming facile sous Windows avec RetroBat" },
     "retro-esde": { yt: "BbUN6qauJuw", date: "2026-12-19", cat: "retro", titre: "ES-DE : une interface de console pour tous tes émulateurs" },
-    "retro-batocera": { yt: "", date: "2026-12-26", heure: "10:00", cat: "retro", titre: "Batocera : transforme un vieux PC en console rétro", cherche: "Batocera" },
+    "retro-batocera": { yt: "e8HjlSjkwW0", date: "2026-12-26", heure: "10:00", cat: "retro", titre: "Batocera : transforme un vieux PC en console rétro", cherche: "Batocera" },
     "retro-recalbox": { yt: "", date: "2027-01-02", heure: "10:00", cat: "retro", titre: "Recalbox : le rétro le plus simple", cherche: "Recalbox" },
     "retro-comparatif": { yt: "", date: "2027-01-09", heure: "10:00", cat: "retro", titre: "Recalbox, RetroBat ou Batocera : lequel choisir ?", cherche: "Recalbox RetroBat Batocera" },
     // Linux
@@ -269,10 +277,12 @@
     "linux-mint": { yt: "0hwsvzZJjgE", date: "2026-12-15", cat: "linux", titre: "Quitter Windows ? Commence par Linux Mint", fiche: "linux.html#d-mint", lien: "🐧 Le guide Linux" },
     "linux-bazzite": { yt: "p5E5dcL-4QQ", date: "2026-12-16", cat: "linux", titre: "Jouer sous Linux ? Oui, avec Bazzite", fiche: "linux.html#d-bazzite", lien: "🐧 Le guide Linux" },
     "linux-glf-os": { yt: "X1AQrXoGvfg", date: "2026-12-17", cat: "linux", titre: "GLF OS : le Linux gaming made in France", fiche: "linux.html#d-glf", lien: "🐧 Le guide Linux" },
+    "linux-fortnite": { yt: "6ZPIkqrIr5k", date: "2026-12-30", heure: "18:30", cat: "linux", titre: "Fortnite tourne enfin sous Linux (mais pas partout)", fiche: "linux.html", lien: "🐧 Le guide Linux" },
+    "linux-fps": { yt: "", date: "2027-01-04", heure: "18:30", cat: "linux", titre: "Linux te coûte 25 images/s avec une Nvidia (et avec une AMD ?)", fiche: "linux.html", lien: "🐧 Le guide Linux", cherche: "Linux te coûte 25 images" },
     // Claude pour débutants (mercredi 15 h)
     "claude-01": { yt: "UlYH8QNSCuE", date: "2026-12-16", cat: "claude", titre: "Claude, l'IA expliquée en 30 secondes", fiche: "https://www.youtube.com/watch?v=lMiVXeWTP3o", lien: "🎬 La vidéo complète" },
-    "claude-02": { yt: "", date: "2026-12-23", heure: "15:00", cat: "claude", titre: "Pourquoi Claude te répond à côté" },
-    "claude-03": { yt: "", date: "2026-12-30", heure: "15:00", cat: "claude", titre: "Trouve la panne de ton PC avec l'IA" },
+    "claude-02": { yt: "kFGHxNfbXwk", date: "2026-12-23", heure: "15:00", cat: "claude", titre: "Pourquoi Claude te répond à côté" },
+    "claude-03": { yt: "gWhI3AzZVWo", date: "2026-12-30", heure: "15:00", cat: "claude", titre: "Trouve la panne de ton PC avec l'IA" },
     "claude-04": { yt: "", date: "2027-01-06", heure: "15:00", cat: "claude", titre: "Un site web sans coder ? Avec l'IA c'est possible" },
     "claude-05": { yt: "", date: "2027-01-13", heure: "15:00", cat: "claude", titre: "Arrête de tout réexpliquer à l'IA" },
     // Rétro Games du site
@@ -426,12 +436,14 @@
     "contact.html": ["salut", "Une question ? Écris‑moi !"],
     "diagnostic.html": ["cherche", "Raconte‑moi ce qui ne va pas."],
     "fiches.html": ["cherche", "Quelle panne on répare aujourd'hui ?"],
+    "hdd-ou-ssd.html": ["cherche", "Vieux PC ? Un SSD, et ça repart !"],
     "historique.html": ["ok", "Tes diagnostics sont rangés ici."],
     "jeu-gratuit.html": ["ok", "Un jeu gratuit, ça ne se refuse pas !"],
     "jeux.html": ["ok", "Prêt pour une partie ?"],
     "jouer.html": ["ok", "À toi de jouer !"],
     "linux.html": ["salut", "Linux, c'est plus facile qu'on le croit !"],
     "mentions-legales.html": ["souci", "Pas le plus drôle, mais il en faut !"],
+    "pc-chauffe.html": ["souci", "Ouh là, ça chauffe ? On vérifie !"],
     "outils.html": ["ok", "Sers‑toi, tout est gratuit !"],
     "reparation.html": ["cherche", "PC ou console ? On va trouver !"],
     "shorts.html": ["salut", "Tu viens de mes vidéos ? Bienvenue !"],

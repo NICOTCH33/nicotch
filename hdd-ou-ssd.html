@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://nicotch.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://nicotch.goatcounter.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HDD ou SSD : quel disque choisir pour accélérer son PC ? – Nicotch</title>
+  <link rel="canonical" href="https://www.nicotch.fr/hdd-ou-ssd.html">
+  <meta name="description" content="HDD, SSD SATA ou NVMe ? Répondez à 5 questions : l'outil gratuit vous dit quel disque choisir, quelle taille prendre et quel gain attendre sur un vieux PC.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nicotch">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="HDD ou SSD : quel disque choisir pour accélérer son PC ?">
+  <meta property="og:description" content="HDD, SSD SATA ou NVMe ? Répondez à 5 questions : l'outil gratuit vous dit quel disque choisir, quelle taille prendre et quel gain attendre sur un vieux PC.">
+  <meta property="og:url" content="https://www.nicotch.fr/hdd-ou-ssd.html">
+  <meta property="og:image" content="https://www.nicotch.fr/assets/og-nicotch.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070B">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=20261210">
+  <link rel="stylesheet" href="css/outils-chauffe-ssd.css?v=20261231">
+  <script src="js/common.js?v=20261231" defer></script>
+  <script src="js/hdd-ou-ssd.js?v=20261231" defer></script>
+  <!-- Compteur de visites GoatCounter (sans cookies) -->
+  <script data-goatcounter="https://nicotch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header id="entete"></header>
+
+  <main id="contenu">
+    <section class="titre-page">
+      <div class="conteneur">
+        <p class="meta-rapport"><a href="outils.html">Boîte à outils</a> › HDD ou SSD ?</p>
+        <h1>💾 HDD ou SSD ?</h1>
+        <p>Répondez à 5 questions : vous saurez quel disque choisir, quelle taille prendre et ce que vous allez vraiment gagner.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px">
+      <div class="conteneur alim-grille">
+        <form class="carte alim-form" id="ssd-form" onsubmit="return false">
+          <div class="champ">
+            <label class="champ-label" for="actuel">1. Windows est installé sur…</label>
+            <select id="actuel">
+              <option value="hdd">Un disque dur (HDD)</option>
+              <option value="sata">Un SSD SATA</option>
+              <option value="nvme">Un SSD NVMe</option>
+              <option value="?">Je ne sais pas</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label class="champ-label" for="pc">2. Votre PC</label>
+            <select id="pc"><option value="fixe">PC fixe</option><option value="portable">PC portable</option></select>
+          </div>
+          <div class="champ">
+            <label class="champ-label" for="m2">3. Emplacement M.2 libre pour un SSD NVMe ?</label>
+            <select id="m2">
+              <option value="?">Je ne sais pas</option>
+              <option value="oui">Oui</option>
+              <option value="non">Non</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label class="champ-label" for="usage">4. Vous vous en servez surtout pour…</label>
+            <select id="usage">
+              <option value="bureau">Internet, bureautique, films en ligne</option>
+              <option value="jeux">Jouer</option>
+              <option value="creation">Montage vidéo, photo, création</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label class="champ-label" for="fichiers">5. Vos photos, vidéos et fichiers à garder</label>
+            <select id="fichiers">
+              <option value="peu">Moins de 200 Go</option>
+              <option value="moyen">De 200 Go à 1 To</option>
+              <option value="gros">Plus de 1 To</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="carte temp-resultat" id="ssd-resultat" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section outil-guide">
+      <div class="conteneur">
+        <h2>⏱️ Le gain en vrai : chargement d'une partie</h2>
+        <div class="carte" id="ssd-mesures"></div>
+        <p class="meta-rapport">Mesures de PCWorld (février 2025) sur un PC récent et puissant : SSD WD Black SN770 contre disque dur Seagate BarraCuda. Sur votre PC, les temps seront différents, mais l'ordre reste le même.</p>
+
+        <h2>📊 Les 3 types de disques</h2>
+        <div class="table-defile">
+          <table class="temp-table">
+            <thead><tr><th scope="col">Type</th><th scope="col">Vitesse de lecture</th><th scope="col">Idéal pour</th><th scope="col">Pièces mobiles</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Disque dur (HDD)</th><td data-l="Vitesse de lecture">150 à 270 Mo/s</td><td data-l="Idéal pour">Stocker beaucoup pour pas cher, sauvegardes</td><td data-l="Pièces mobiles">Oui : craint les chocs</td></tr>
+              <tr><th scope="row">SSD SATA</th><td data-l="Vitesse de lecture">environ 550 Mo/s</td><td data-l="Idéal pour">Ranimer un vieux PC</td><td data-l="Pièces mobiles">Non</td></tr>
+              <tr><th scope="row">SSD NVMe</th><td data-l="Vitesse de lecture">jusqu'à 7 fois un SATA en PCIe 3.0, et plus en 4.0 et 5.0</td><td data-l="Idéal pour">PC récent, jeux, création</td><td data-l="Pièces mobiles">Non</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>🔎 Comment savoir ce que j'ai ?</h2>
+        <ol>
+          <li>Appuyez sur <strong>Ctrl + Maj + Échap</strong> pour ouvrir le Gestionnaire des tâches.</li>
+          <li>Onglet <strong>Performance</strong>, puis « Disque 0 (C:) » : Windows écrit « SSD » ou « HDD » juste en dessous.</li>
+          <li>SATA ou NVMe ? <strong>CrystalDiskInfo</strong> (gratuit, dans mes <a href="telechargements.html">Téléchargements</a>) l'affiche à la ligne « Interface » : « Serial ATA » ou « NVM Express ».</li>
+          <li>Pour l'emplacement M.2, cherchez le modèle de votre carte mère ou de votre portable sur le site du fabricant. Attention, certains emplacements M.2 acceptent seulement le SATA.</li>
+        </ol>
+
+        <h2>🔧 Changer de disque sans tout perdre</h2>
+        <ol>
+          <li><strong>Sauvegardez</strong> vos fichiers sur un disque externe. Toujours en premier.</li>
+          <li>Choisissez : <strong>cloner</strong> l'ancien disque (vous retrouvez tout comme avant) ou <strong>réinstaller Windows</strong> (plus long, mais plus propre).</li>
+          <li>PC éteint et débranché, installez le SSD. Sur un portable, il faut souvent un adaptateur USB pour cloner avant l'échange.</li>
+          <li>Démarrez sur le SSD, vérifiez que tout est là, et gardez l'ancien disque intact quelques jours.</li>
+        </ol>
+        <p><a class="btn btn-bleu" href="fiche-stock-sauvegarde.html">📋 La fiche sauvegarde</a> <a class="btn btn-contour" href="fiche-stock-sante-disque.html">🩺 Vérifier la santé d'un disque</a></p>
+        <div class="bandeau-alerte bandeau-info"><strong>D'où viennent ces chiffres ?</strong> Vitesses : tests de Tom's Hardware (2019), TechSpot (2020) et PCWorld (2025). Un SSD accélère le démarrage, l'ouverture des logiciels et les chargements. Il n'augmente pas les images par seconde en jeu et n'accélère pas Internet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pied"></footer>
+</body>
+</html>
