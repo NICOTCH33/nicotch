@@ -241,6 +241,9 @@
     "npc-pubs": { yt: "", date: "2027-01-16", titre: "Nouveau PC 4/5 : vire les pubs et logiciels d'essai", cherche: "Ton PC neuf est plein de pubs" },
     "npc-restauration": { yt: "", date: "2027-01-18", titre: "Nouveau PC 5/5 : le point de restauration", cherche: "Le réglage qui sauve ton PC" },
     "boite-connexion": { yt: "", date: "2027-01-08", heure: "15:00", titre: "Connexion qui rame ? Trouve où ça coince", fiche: "fiche-reseau-wifi.html", cherche: "Connexion qui rame" },
+    "boite-imprimante": { yt: "", date: "2027-01-15", heure: "15:00", titre: "Imprimante bloquée ? Vide la file d'attente", fiche: "boite-a-outils-windows.html", lien: "🧰 Le logiciel gratuit", cherche: "Imprimante bloquée" },
+    "boite-demarrage": { yt: "", date: "2027-01-22", heure: "15:00", titre: "PC lent à démarrer ? Coupe les applis en cachette", fiche: "fiche-perf-applis-demarrage.html", cherche: "PC lent à démarrer" },
+    "boite-temporaires": { yt: "", date: "2027-01-29", heure: "15:00", titre: "Disque plein ? J'ai libéré 7,4 Go de fichiers temporaires", fiche: "fiche-win-disque-plein.html", cherche: "Disque plein fichiers temporaires" },
     // News hardware
     "news-rx9060xt": { yt: "hQdym7rTNS8", date: "2026-11-30", cat: "news", titre: "Une carte à 300 $ bat le record du monde… mais il y a un piège" },
     "news-rtx60": { yt: "DCXtvWE2mMA", date: "2026-12-02", cat: "news", titre: "RTX 60 : le message mystère « 2 3 4 6 »" },
